@@ -1,1343 +1,1763 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en" class="h-full">
-<head>
+ <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Chat Hero - Earn by Chatting & Blogging</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chat Hero - Get Paid to Chat</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="/_sdk/element_sdk.js"></script>
   <script src="/_sdk/data_sdk.js"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
   <style>
-    body {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-    html, body {
-      height: 100%;
-      width: 100%;
-      margin: 0;
-      padding: 0;
-    }
-    * {
-      font-family: 'Inter', sans-serif;
-    }
-    .font-futuristic {
-      font-family: 'Orbitron', sans-serif;
-    }
+    * { font-family: 'Inter', sans-serif; }
+    h1, h2, h3, h4, h5, h6, .brand { font-family: 'Space Grotesk', sans-serif; }
+    
     .gradient-bg {
-      background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+      background: linear-gradient(135deg, #0f0f23 0%, #1a1a3e 50%, #0f0f23 100%);
     }
-    .gradient-card {
-      background: linear-gradient(145deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.05) 100%);
+    
+    .glass {
+      background: rgba(255, 255, 255, 0.05);
       backdrop-filter: blur(10px);
-      border: 1px solid rgba(255,255,255,0.1);
+      border: 1px solid rgba(255, 255, 255, 0.1);
     }
-    .light-mode .gradient-card {
-      background: linear-gradient(145deg, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0.7) 100%);
-      border: 1px solid rgba(0,0,0,0.1);
+    
+    .glow {
+      box-shadow: 0 0 20px rgba(99, 102, 241, 0.3);
     }
-    .glow-btn {
-      box-shadow: 0 0 20px rgba(99, 102, 241, 0.5);
-      transition: all 0.3s ease;
+    
+    .glow-text {
+      text-shadow: 0 0 20px rgba(99, 102, 241, 0.5);
     }
-    .glow-btn:hover, .glow-btn:focus {
-      box-shadow: 0 0 30px rgba(99, 102, 241, 0.8);
-      transform: translateY(-2px);
+    
+    .chat-bubble-sent {
+      background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+      border-radius: 18px 18px 4px 18px;
     }
-    .online-indicator {
+    
+    .chat-bubble-received {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 18px 18px 18px 4px;
+    }
+    
+    .pulse-online {
       animation: pulse 2s infinite;
     }
+    
     @keyframes pulse {
       0%, 100% { opacity: 1; }
       50% { opacity: 0.5; }
     }
+    
+    .slide-in {
+      animation: slideIn 0.3s ease-out;
+    }
+    
+    @keyframes slideIn {
+      from { transform: translateX(-100%); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+    
+    .fade-in {
+      animation: fadeIn 0.3s ease-out;
+    }
+    
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(20px); }
+      from { opacity: 0; transform: translateY(10px); }
       to { opacity: 1; transform: translateY(0); }
     }
-    @keyframes slideIn {
-      from { transform: translateX(-100%); }
-      to { transform: translateX(0); }
+    
+    .rotate-spinner {
+      animation: rotate 2s linear infinite;
     }
-    @keyframes float {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-10px); }
+    
+    @keyframes rotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
     }
-    .animate-fade-in {
-      animation: fadeIn 0.5s ease forwards;
+    
+    .progress-ring {
+      transform: rotate(-90deg);
+      transform-origin: 50% 50%;
     }
-    .animate-slide-in {
-      animation: slideIn 0.3s ease forwards;
+    
+    .progress-ring-circle {
+      transition: stroke-dashoffset 0.5s ease;
+      stroke-dasharray: 565;
+      stroke-dashoffset: 0;
     }
-    .animate-float {
-      animation: float 3s ease-in-out infinite;
+    
+    .scrollbar-thin::-webkit-scrollbar {
+      width: 6px;
     }
-    .chat-bubble {
-      max-width: 85%;
-      word-wrap: break-word;
+    
+    .scrollbar-thin::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.05);
     }
-    .video-bg {
-      position: fixed;
-      top: 60px;
-      left: 0;
-      width: 100%;
-      height: calc(100% - 120px);
-      object-fit: cover;
-      z-index: -1;
-      opacity: 0.12;
+    
+    .scrollbar-thin::-webkit-scrollbar-thumb {
+      background: rgba(99, 102, 241, 0.5);
+      border-radius: 3px;
     }
-    .video-border-top {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 60px;
-      z-index: 50;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 0;
+    
+    input:-webkit-autofill {
+      -webkit-box-shadow: 0 0 0 30px #1a1a3e inset !important;
+      -webkit-text-fill-color: white !important;
     }
-    .video-border-bottom {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      height: 60px;
-      z-index: 50;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 0;
+    
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.5rem;
     }
-    .video-tile {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-    .menu-overlay {
-      background: rgba(0,0,0,0.5);
-      backdrop-filter: blur(5px);
-    }
-    .toast {
-      animation: fadeIn 0.3s ease, fadeOut 0.3s ease 2.7s forwards;
-    }
-    @keyframes fadeOut {
-      from { opacity: 1; }
-      to { opacity: 0; }
-    }
-    .light-mode {
-      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
-    }
-    .light-mode .text-white { color: #1f2937; }
-    .light-mode .text-gray-300 { color: #4b5563; }
-    .light-mode .text-gray-400 { color: #6b7280; }
-    .light-mode .bg-gray-800 { background-color: #ffffff; }
-    .light-mode .bg-gray-900 { background-color: #f3f4f6; }
-    .scrollbar-hide::-webkit-scrollbar { display: none; }
-    .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
-    .modal-backdrop {
-      background: rgba(0,0,0,0.7);
-      backdrop-filter: blur(5px);
-    }
-    #app {
-      margin-top: 60px;
-      margin-bottom: 60px;
-      padding: 0;
-    }
-
-    @media (max-width: 768px) {
-      .video-border-top, .video-border-bottom {
-        height: 45px;
-      }
-      #app {
-        margin-top: 45px;
-        margin-bottom: 45px;
-      }
-      .video-bg {
-        top: 45px;
-        height: calc(100% - 90px);
-      }
-      .chat-bubble {
-        max-width: 90%;
-      }
-    }
-
-    @media (max-width: 480px) {
-      .video-border-top, .video-border-bottom {
-        height: 40px;
-      }
-      #app {
-        margin-top: 40px;
-        margin-bottom: 40px;
-      }
-      .video-bg {
-        top: 40px;
-        height: calc(100% - 80px);
-      }
-    }
-
-    input, textarea, select {
-      width: 100%;
-    }
-
-    #hamburger-menu {
-      width: 100%;
-      max-width: 280px;
-    }
-
-    @media (max-width: 480px) {
-      #hamburger-menu {
-        max-width: 100%;
-        width: 100%;
-      }
+    
+    .section-logo {
+      width: 32px;
+      height: 32px;
+      object-fit: contain;
     }
   </style>
-</head>
-<body class="h-full overflow-auto gradient-bg text-white transition-all duration-500">
-  <!-- Video Background -->
-  <video class="video-bg" autoplay muted loop playsinline>
-    <source src="video.mp4" type="video/mp4">
-    Your browser doesn't support HTML5 video.
-  </video>
-
-  <!-- Top Video Borders (3 screens) -->
-  <div class="video-border-top">
-    <video class="video-tile" autoplay muted loop playsinline>
-      <source src="video.mp4" type="video/mp4">
-    </video>
-    <video class="video-tile" autoplay muted loop playsinline>
-      <source src="video.mp4" type="video/mp4">
-    </video>
-    <video class="video-tile" autoplay muted loop playsinline>
-      <source src="video.mp4" type="video/mp4">
-    </video>
-  </div>
-
-  <!-- Bottom Video Borders (3 screens) -->
-  <div class="video-border-bottom">
-    <video class="video-tile" autoplay muted loop playsinline>
-      <source src="video.mp4" type="video/mp4">
-    </video>
-    <video class="video-tile" autoplay muted loop playsinline>
-      <source src="video.mp4" type="video/mp4">
-    </video>
-    <video class="video-tile" autoplay muted loop playsinline>
-      <source src="video.mp4" type="video/mp4">
-    </video>
-  </div>
-
-  <!-- Premium Upgrade Modal -->
-  <div id="premium-modal" class="hidden fixed inset-0 modal-backdrop z-[999] flex items-center justify-center p-4">
-    <div class="gradient-card rounded-2xl p-6 md:p-8 w-full max-w-md animate-fade-in">
-      <div class="text-center mb-6">
-        <div class="text-5xl md:text-6xl mb-4">✨</div>
-        <h2 class="font-futuristic text-2xl md:text-3xl font-bold mb-2">Premium Required</h2>
-        <p class="text-gray-300">Dear <span id="modal-username" class="font-semibold text-indigo-400">Hero</span>,</p>
+  <style>body { box-sizing: border-box; }</style>
+ </head>
+ <body class="h-full gradient-bg text-white overflow-auto">
+  <div id="app" class="h-full w-full"><!-- Auth Screen -->
+   <div id="auth-screen" class="h-full w-full flex items-center justify-center p-4">
+    <div class="w-full max-w-md"><!-- Logo -->
+     <div class="text-center mb-8">
+      <div class="inline-flex items-center justify-center w-20 h-20 rounded-2xl bg-gradient-to-br from-indigo-500 to-purple-600 mb-4 glow"><img src="https://logo.top" alt="Chat Hero Logo" class="w-12 h-12 object-contain" loading="lazy" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22white%22%3E%3Cpath d=%22M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z%22/%3E%3C/svg%3E';">
       </div>
-
-      <p class="text-gray-300 text-center mb-6 text-sm md:text-base">
-        This is a <span class="text-yellow-400 font-semibold">premium service</span>. Upgrade your account to unlock unlimited chatting and blogging!
-      </p>
-
-      <div id="upgrade-section" class="space-y-4">
-        <div class="bg-green-600/20 rounded-xl p-4 md:p-6 text-center border border-green-500/50">
-          <p class="text-gray-400 text-sm md:text-base mb-2">One-time Payment</p>
-          <p class="font-futuristic text-4xl md:text-5xl font-bold text-green-400">KSH <span id="premium-amount">465</span></p>
-          <p class="text-gray-400 text-xs md:text-sm mt-2">(USD $3.60) • Unlock forever</p>
-        </div>
-
-        <button onclick="proceedToPayment()" class="glow-btn w-full bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-500 hover:to-emerald-500 text-white font-bold py-3 md:py-4 px-6 rounded-xl transition-all text-base md:text-lg">
-          💳 Upgrade Now
-        </button>
-      </div>
-
-      <button onclick="closeModal()" class="w-full mt-4 bg-gray-700 hover:bg-gray-600 text-white font-semibold py-2 md:py-3 px-6 rounded-lg transition-all text-sm md:text-base">
-        Cancel
-      </button>
-    </div>
-  </div>
-
-  <!-- Payment Modal -->
-  <div id="payment-modal" class="hidden fixed inset-0 modal-backdrop z-[999] flex items-center justify-center p-4">
-    <div class="gradient-card rounded-2xl p-6 md:p-8 w-full max-w-md animate-fade-in">
-      <div class="text-center mb-6">
-        <div class="text-5xl md:text-6xl mb-4">💰</div>
-        <h2 class="font-futuristic text-2xl md:text-3xl font-bold">Complete Payment</h2>
-      </div>
-
-      <div class="bg-indigo-600/20 rounded-xl p-4 md:p-6 text-center border border-indigo-500/50 mb-6">
-        <p class="text-gray-400 text-sm md:text-base mb-2">Send M-Pesa to</p>
-        <p class="font-futuristic text-2xl md:text-3xl font-bold text-indigo-400">Lipana Technologies</p>
-        <p class="text-green-400 text-lg md:text-xl font-bold mt-3">KSH 465</p>
-        <p class="text-gray-400 text-xs md:text-sm">(USD $3.60)</p>
-      </div>
-
-      <button onclick="redirectToPayment()" class="glow-btn w-full bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-500 hover:to-emerald-500 text-white font-bold py-3 md:py-4 px-6 rounded-xl transition-all text-base md:text-lg mb-3">
-        📱 Open M-Pesa
-      </button>
-
-      <p class="text-center text-gray-400 text-xs md:text-sm mb-4">
-        Use M-Pesa STK push to send KSH 465
-      </p>
-
-      <div class="border-t border-gray-600 pt-4">
-        <p class="text-center text-gray-400 text-xs md:text-sm mb-3">Already sent payment?</p>
-        <button onclick="showConfirmationStep()" class="w-full bg-purple-600 hover:bg-purple-500 text-white font-semibold py-2 md:py-3 px-4 rounded-lg transition-all text-sm md:text-base">
-          ✓ I've paid - Verify now
-        </button>
-      </div>
-
-      <button onclick="backToUpgrade()" class="w-full mt-4 bg-gray-700 hover:bg-gray-600 text-white font-semibold py-2 md:py-3 px-6 rounded-lg transition-all text-sm md:text-base">
-        Back
-      </button>
-    </div>
-  </div>
-
-  <!-- Payment Confirmation Modal -->
-  <div id="confirmation-modal" class="hidden fixed inset-0 modal-backdrop z-[999] flex items-center justify-center p-4">
-    <div class="gradient-card rounded-2xl p-6 md:p-8 w-full max-w-md animate-fade-in overflow-y-auto max-h-screen">
-      <div class="text-center mb-6">
-        <div class="text-5xl md:text-6xl mb-4">📋</div>
-        <h2 class="font-futuristic text-2xl md:text-3xl font-bold">Verify M-Pesa Payment</h2>
-      </div>
-
-      <p class="text-gray-300 text-center mb-4 text-sm md:text-base">
-        Send M-Pesa payment to: <span class="font-bold text-green-400 block mt-2">Lipana Technologies</span>
-      </p>
-      <p class="text-gray-400 text-center mb-6 text-xs md:text-sm">
-        Amount: <span class="font-bold text-yellow-400">KSH 465</span> (USD $3.60)
-      </p>
-
-      <form id="confirmation-form" class="space-y-4">
-        <div>
-          <label class="block text-xs md:text-sm font-medium text-gray-300 mb-2">M-Pesa Confirmation Message</label>
-          <textarea id="payment-message" required placeholder="Paste the M-Pesa STK push confirmation message you received..." class="w-full bg-gray-800/50 border border-gray-600 rounded-lg px-3 md:px-4 py-3 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-white text-sm min-h-28 resize-none font-mono text-xs"></textarea>
-          <p class="text-gray-500 text-xs mt-2">✓ Must contain: 'Lipana Technologies' + 'Confirmed' + Transaction Code</p>
-        </div>
-
-        <button type="submit" class="glow-btn w-full bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-500 hover:to-emerald-500 text-white font-bold py-3 md:py-4 px-6 rounded-xl transition-all text-base md:text-lg">
-          ✅ Verify & Activate Premium
-        </button>
-
-        <button type="button" onclick="backToPayment()" class="w-full bg-gray-700 hover:bg-gray-600 text-white font-semibold py-2 md:py-3 px-6 rounded-lg transition-all text-sm md:text-base">
-          Back
-        </button>
+      <h1 id="brand-title" class="brand text-3xl font-bold glow-text">Chat Hero</h1>
+      <p id="brand-tagline" class="text-gray-400 mt-2">Get Paid to Chat</p>
+     </div><!-- Login Form -->
+     <div id="login-form" class="glass rounded-2xl p-6 fade-in">
+      <h2 class="text-xl font-semibold mb-6 text-center">Welcome Back</h2>
+      <form id="login-form-element" class="space-y-4">
+       <div><label for="login-email" class="block text-sm text-gray-400 mb-2">Email</label> <input type="email" id="login-email" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-indigo-500 transition" placeholder="your@email.com">
+       </div>
+       <div><label for="login-password" class="block text-sm text-gray-400 mb-2">Password</label> <input type="password" id="login-password" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-indigo-500 transition" placeholder="••••••••">
+       </div><button type="submit" class="w-full bg-gradient-to-r from-indigo-500 to-purple-600 rounded-xl py-3 font-semibold hover:opacity-90 transition glow"> Sign In </button>
       </form>
-    </div>
-  </div>
-
-  <!-- Toast Container -->
-  <div id="toast-container" class="fixed top-20 right-2 left-2 md:right-4 z-[100] space-y-2"></div>
-
-  <!-- Main App Container -->
-  <div id="app" class="w-full h-full overflow-y-auto overflow-x-hidden">
-    <!-- Landing Page -->
-    <div id="landing-page" class="w-full min-h-full flex flex-col items-center justify-center p-4 md:p-6 animate-fade-in">
-      <div class="text-center max-w-2xl mx-auto">
-        <img src="https://s.ci.co.ke/FTw0zYS" alt="Chat Hero Logo" class="w-24 h-24 md:w-32 md:h-32 mx-auto mb-6 animate-float" loading="lazy" onerror="this.style.background='linear-gradient(135deg, #6366f1, #8b5cf6)'; this.alt='Logo';">
-        <h1 class="font-futuristic text-3xl md:text-6xl font-bold mb-4 bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">
-          CHAT HERO
-        </h1>
-        <p class="text-lg md:text-2xl text-gray-300 mb-8">
-          Earn Money by Chatting & Blogging
-        </p>
-        <div class="gradient-card rounded-2xl p-6 md:p-8 mb-8">
-          <div class="grid grid-cols-2 gap-4 md:gap-6 mb-8">
-            <div class="text-center">
-              <div class="text-2xl md:text-3xl mb-2">💬</div>
-              <h3 class="font-semibold text-sm md:text-lg">Chat Tasks</h3>
-              <p class="text-gray-400 text-xs md:text-sm">Earn $0.05/word or $20/min</p>
-            </div>
-            <div class="text-center">
-              <div class="text-2xl md:text-3xl mb-2">✍️</div>
-              <h3 class="font-semibold text-sm md:text-lg">Blog Tasks</h3>
-              <p class="text-gray-400 text-xs md:text-sm">Write & earn per article</p>
-            </div>
-          </div>
-          <button onclick="showPage('register')" class="glow-btn w-full bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-bold py-3 md:py-4 px-6 md:px-8 rounded-xl text-base md:text-lg transition-all">
-            🚀 Get Started
-          </button>
-        </div>
-        <p class="text-gray-400 text-xs md:text-sm">Join thousands earning from home</p>
+      <div class="mt-4 text-center"><button id="show-register" class="text-indigo-400 hover:text-indigo-300 text-sm">Don't have an account? Sign up</button>
       </div>
-    </div>
-
-    <!-- Registration Page -->
-    <div id="register-page" class="hidden w-full min-h-full flex items-center justify-center p-4 md:p-6">
-      <div class="gradient-card rounded-2xl p-6 md:p-8 w-full max-w-md animate-fade-in">
-        <img src="https://s.ci.co.ke/FTw0zYS" alt="Chat Hero Logo" class="w-16 h-16 md:w-20 md:h-20 mx-auto mb-4" loading="lazy" onerror="this.style.background='linear-gradient(135deg, #6366f1, #8b5cf6)'; this.alt='Logo';">
-        <h2 class="font-futuristic text-xl md:text-2xl font-bold text-center mb-6">Create Account</h2>
-        <form id="register-form" class="space-y-4">
-          <div>
-            <label class="block text-xs md:text-sm font-medium text-gray-300 mb-1">Username</label>
-            <input type="text" id="reg-username" required class="w-full bg-gray-800/50 border border-gray-600 rounded-lg px-3 md:px-4 py-2 md:py-3 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-white text-sm md:text-base" placeholder="Choose a username">
-          </div>
-          <div>
-            <label class="block text-xs md:text-sm font-medium text-gray-300 mb-1">Email</label>
-            <input type="email" id="reg-email" required class="w-full bg-gray-800/50 border border-gray-600 rounded-lg px-3 md:px-4 py-2 md:py-3 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-white text-sm md:text-base" placeholder="your@email.com">
-          </div>
-          <div>
-            <label class="block text-xs md:text-sm font-medium text-gray-300 mb-1">Password</label>
-            <input type="password" id="reg-password" required minlength="6" class="w-full bg-gray-800/50 border border-gray-600 rounded-lg px-3 md:px-4 py-2 md:py-3 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-white text-sm md:text-base" placeholder="Min 6 characters">
-          </div>
-          <div>
-            <label class="block text-xs md:text-sm font-medium text-gray-300 mb-1">Confirm Password</label>
-            <input type="password" id="reg-confirm-password" required class="w-full bg-gray-800/50 border border-gray-600 rounded-lg px-3 md:px-4 py-2 md:py-3 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-white text-sm md:text-base" placeholder="Confirm password">
-          </div>
-          <div class="flex items-start">
-            <input type="checkbox" id="age-confirm" required class="mt-1 w-4 h-4 md:w-5 md:h-5 rounded border-gray-600 bg-gray-800 text-indigo-600 focus:ring-indigo-500 flex-shrink-0">
-            <label for="age-confirm" class="ml-2 md:ml-3 text-xs md:text-sm text-gray-300">
-              I confirm that I am <strong>18 years or older</strong> and agree to the Terms of Service
-            </label>
-          </div>
-          <button type="submit" class="glow-btn w-full bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-bold py-3 px-6 rounded-xl transition-all text-sm md:text-base">
-            Create Account
-          </button>
-        </form>
-        <p class="text-center text-gray-400 mt-4 text-xs md:text-sm">
-          Already have an account? 
-          <button onclick="showPage('login')" class="text-indigo-400 hover:text-indigo-300">Login</button>
-        </p>
+      <div class="mt-2 text-center"><button id="show-forgot" class="text-gray-500 hover:text-gray-400 text-sm">Forgot password?</button>
       </div>
-    </div>
-
-    <!-- Login Page -->
-    <div id="login-page" class="hidden w-full min-h-full flex items-center justify-center p-4 md:p-6">
-      <div class="gradient-card rounded-2xl p-6 md:p-8 w-full max-w-md animate-fade-in">
-        <img src="https://s.ci.co.ke/FTw0zYS" alt="Chat Hero Logo" class="w-16 h-16 md:w-20 md:h-20 mx-auto mb-4" loading="lazy" onerror="this.style.background='linear-gradient(135deg, #6366f1, #8b5cf6)'; this.alt='Logo';">
-        <h2 class="font-futuristic text-xl md:text-2xl font-bold text-center mb-6">Welcome Back</h2>
-        <form id="login-form" class="space-y-4">
-          <div>
-            <label class="block text-xs md:text-sm font-medium text-gray-300 mb-1">Email</label>
-            <input type="email" id="login-email" required class="w-full bg-gray-800/50 border border-gray-600 rounded-lg px-3 md:px-4 py-2 md:py-3 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-white text-sm md:text-base" placeholder="your@email.com">
-          </div>
-          <div>
-            <label class="block text-xs md:text-sm font-medium text-gray-300 mb-1">Password</label>
-            <input type="password" id="login-password" required class="w-full bg-gray-800/50 border border-gray-600 rounded-lg px-3 md:px-4 py-2 md:py-3 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-white text-sm md:text-base" placeholder="Your password">
-          </div>
-          <button type="submit" class="glow-btn w-full bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-bold py-3 px-6 rounded-xl transition-all text-sm md:text-base">
-            Login
-          </button>
-        </form>
-        <p class="text-center text-gray-400 mt-4 text-xs md:text-sm">
-          Don't have an account? 
-          <button onclick="showPage('register')" class="text-indigo-400 hover:text-indigo-300">Register</button>
-        </p>
-      </div>
-    </div>
-
-    <!-- Declaration Page -->
-    <div id="declaration-page" class="hidden w-full min-h-full flex items-center justify-center p-4 md:p-6">
-      <div class="gradient-card rounded-2xl p-6 md:p-8 w-full max-w-lg animate-fade-in">
-        <img src="https://s.ci.co.ke/FTw0zYS" alt="Chat Hero Logo" class="w-14 h-14 md:w-16 md:h-16 mx-auto mb-4" loading="lazy" onerror="this.style.background='linear-gradient(135deg, #6366f1, #8b5cf6)'; this.alt='Logo';">
-        <h2 class="font-futuristic text-xl md:text-2xl font-bold text-center mb-6">📋 Declaration</h2>
-        <div class="bg-gray-800/30 rounded-xl p-4 md:p-6 mb-6 text-gray-300 space-y-3 md:space-y-4 text-xs md:text-sm overflow-y-auto max-h-64">
-          <p>By proceeding, I hereby declare and agree to the following:</p>
-          <ul class="list-disc list-inside space-y-2">
-            <li>I am at least 18 years of age</li>
-            <li>All information I provide is accurate and truthful</li>
-            <li>I will complete tasks honestly and to the best of my ability</li>
-            <li>I understand that earnings are based on task completion</li>
-            <li>I agree to the platform's Terms of Service and Privacy Policy</li>
-            <li>I will not engage in fraudulent activities</li>
-            <li>I consent to receive notifications about tasks and earnings</li>
-          </ul>
-        </div>
-        <div class="flex items-start mb-6">
-          <input type="checkbox" id="declaration-agree" class="mt-1 w-4 h-4 md:w-5 md:h-5 rounded border-gray-600 bg-gray-800 text-indigo-600 focus:ring-indigo-500 flex-shrink-0">
-          <label for="declaration-agree" class="ml-2 md:ml-3 text-xs md:text-sm text-gray-300">
-            I have read and agree to all the above declarations
-          </label>
-        </div>
-        <button onclick="acceptDeclaration()" class="glow-btn w-full bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-500 hover:to-emerald-500 text-white font-bold py-3 px-6 rounded-xl transition-all text-sm md:text-base">
-          ✓ Accept & Continue
-        </button>
-      </div>
-    </div>
-
-    <!-- Dashboard -->
-    <div id="dashboard-page" class="hidden w-full p-3 md:p-4 animate-fade-in">
-      <!-- Header -->
-      <div class="flex items-center justify-between mb-6 gap-2">
-        <button onclick="toggleMenu()" class="p-2 rounded-lg bg-gray-800/50 hover:bg-gray-700/50 transition-colors flex-shrink-0">
-          <svg class="w-5 h-5 md:w-6 md:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
-          </svg>
-        </button>
-        <img src="https://s.ci.co.ke/FTw0zYS" alt="Chat Hero Logo" class="w-8 h-8 md:w-10 md:h-10" loading="lazy" onerror="this.style.background='linear-gradient(135deg, #6366f1, #8b5cf6)'; this.alt='Logo';">
-        <button onclick="toggleDarkMode()" class="p-2 rounded-lg bg-gray-800/50 hover:bg-gray-700/50 transition-colors flex-shrink-0">
-          <span id="theme-icon" class="text-lg md:text-xl">🌙</span>
-        </button>
-      </div>
-
-      <!-- Welcome Banner -->
-      <div class="gradient-card rounded-2xl p-4 md:p-6 mb-6">
-        <h2 class="font-futuristic text-lg md:text-xl font-bold mb-2">Welcome back, <span id="user-display-name">Hero</span>! 👋</h2>
-        <p id="premium-status" class="text-gray-400 text-sm"><span id="premium-badge" class="text-xs bg-yellow-600/20 text-yellow-400 px-2 py-1 rounded-full hidden">⭐ Premium Member</span></p>
-      </div>
-
-      <!-- Earnings Overview -->
-      <div class="grid grid-cols-2 gap-3 md:gap-4 mb-6">
-        <div class="gradient-card rounded-xl p-3 md:p-4 text-center">
-          <p class="text-gray-400 text-xs md:text-sm mb-1">Chat Earnings</p>
-          <p class="font-futuristic text-lg md:text-xl font-bold text-green-400">$<span id="chat-earnings-display">0.00</span></p>
-          <p class="text-xs text-gray-500">KSH <span id="chat-earnings-ksh">0</span></p>
-        </div>
-        <div class="gradient-card rounded-xl p-3 md:p-4 text-center">
-          <p class="text-gray-400 text-xs md:text-sm mb-1">Blog Earnings</p>
-          <p class="font-futuristic text-lg md:text-xl font-bold text-blue-400">$<span id="blog-earnings-display">0.00</span></p>
-          <p class="text-xs text-gray-500">KSH <span id="blog-earnings-ksh">0</span></p>
-        </div>
-      </div>
-
-      <!-- Total Earnings Card -->
-      <div class="gradient-card rounded-2xl p-6 mb-6 text-center bg-gradient-to-r from-indigo-600/20 to-purple-600/20">
-        <p class="text-gray-300 mb-2 text-sm md:text-base">Total Earnings</p>
-        <p class="font-futuristic text-3xl md:text-4xl font-bold bg-gradient-to-r from-yellow-400 to-orange-400 bg-clip-text text-transparent">
-          $<span id="total-earnings-display">0.00</span>
-        </p>
-        <p class="text-gray-400 mt-1 text-xs md:text-sm">KSH <span id="total-earnings-ksh">0</span></p>
-        <button onclick="showPage('withdraw')" class="mt-4 bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-500 hover:to-emerald-500 text-white font-semibold py-2 px-4 md:py-3 md:px-6 rounded-lg transition-all text-sm md:text-base w-full md:w-auto">
-          💰 Withdraw
-        </button>
-      </div>
-
-      <!-- Quick Actions -->
-      <h3 class="font-semibold text-sm md:text-lg mb-4">Quick Actions</h3>
-      <div class="grid grid-cols-2 gap-3 md:gap-4">
-        <button onclick="goToChatProfiles()" class="gradient-card rounded-xl p-4 md:p-6 text-center hover:scale-105 transition-transform">
-          <div class="text-3xl md:text-4xl mb-2">💬</div>
-          <p class="font-semibold text-sm md:text-base">Chat Tasks</p>
-          <p class="text-xs text-gray-400 mt-1">10 profiles online</p>
-        </button>
-        <button onclick="goToBlogProfiles()" class="gradient-card rounded-xl p-4 md:p-6 text-center hover:scale-105 transition-transform">
-          <div class="text-3xl md:text-4xl mb-2">✍️</div>
-          <p class="font-semibold text-sm md:text-base">Blog Tasks</p>
-          <p class="text-xs text-gray-400 mt-1">20+ topics available</p>
-        </button>
-      </div>
-    </div>
-
-    <!-- Chat Tasks Page -->
-    <div id="chat-tasks-page" class="hidden w-full p-3 md:p-4 animate-fade-in">
-      <div class="flex items-center mb-6 gap-2 md:gap-4">
-        <button onclick="showPage('dashboard')" class="p-2 rounded-lg bg-gray-800/50 hover:bg-gray-700/50 mr-2 flex-shrink-0">
-          <svg class="w-5 h-5 md:w-6 md:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
-          </svg>
-        </button>
-        <img src="https://s.ci.co.ke/FTw0zYS" alt="Logo" class="w-7 h-7 md:w-8 md:h-8 flex-shrink-0" loading="lazy" onerror="this.style.background='linear-gradient(135deg, #6366f1, #8b5cf6)';">
-        <h2 class="font-futuristic text-lg md:text-xl font-bold truncate">Chat Tasks</h2>
-      </div>
-
-      <!-- Payment Mode Selection -->
-      <div class="gradient-card rounded-xl p-4 mb-6">
-        <p class="text-xs md:text-sm text-gray-400 mb-3">Choose your earning mode:</p>
-        <div class="grid grid-cols-2 gap-3">
-          <button id="mode-per-message" onclick="setPaymentMode('message')" class="bg-indigo-600 text-white py-2 md:py-3 px-3 md:px-4 rounded-lg font-semibold transition-all text-xs md:text-sm">
-            📝 Per Word<br><span class="text-xs">$0.05/word (max 30)</span>
-          </button>
-          <button id="mode-per-minute" onclick="setPaymentMode('minute')" class="bg-gray-700 text-white py-2 md:py-3 px-3 md:px-4 rounded-lg font-semibold transition-all hover:bg-gray-600 text-xs md:text-sm">
-            ⏱️ Per Minute<br><span class="text-xs">$20/minute</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- Chat Profiles Grid -->
-      <h3 class="font-semibold text-sm md:text-base mb-4">Available Chat Partners</h3>
-      <div id="chat-profiles-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4">
-        <!-- Profiles will be rendered here -->
-      </div>
-    </div>
-
-    <!-- Chat Interface Page -->
-    <div id="chat-interface-page" class="hidden w-full flex flex-col h-full animate-fade-in" style="min-height: calc(100% - 120px);">
-      <!-- Chat Header -->
-      <div class="gradient-card p-3 md:p-4 flex items-center justify-between gap-2">
-        <div class="flex items-center gap-2 md:gap-3 min-w-0">
-          <button onclick="endChat()" class="p-2 rounded-lg bg-gray-800/50 hover:bg-gray-700/50 mr-1 flex-shrink-0">
-            <svg class="w-4 h-4 md:w-5 md:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
-            </svg>
-          </button>
-          <img id="chat-partner-img" src="" alt="Partner" class="w-8 h-8 md:w-10 md:h-10 rounded-full object-cover flex-shrink-0" loading="lazy" onerror="this.style.background='linear-gradient(135deg, #6366f1, #8b5cf6)';">
-          <div class="min-w-0">
-            <p id="chat-partner-name" class="font-semibold text-sm md:text-base truncate">Partner</p>
-            <p class="text-xs text-green-400 flex items-center whitespace-nowrap">
-              <span class="w-2 h-2 bg-green-400 rounded-full mr-1 online-indicator flex-shrink-0"></span> Online
-            </p>
-          </div>
-        </div>
-        <div class="text-right flex-shrink-0">
-          <p class="text-xs text-gray-400">Earned this chat</p>
-          <p class="font-futuristic text-lg md:text-xl text-green-400">$<span id="current-chat-earnings">0.00</span></p>
-        </div>
-      </div>
-
-      <!-- Chat Messages -->
-      <div id="chat-messages" class="flex-1 overflow-y-auto p-3 md:p-4 space-y-3 md:space-y-4 scrollbar-hide" style="max-height: 300px;">
-        <!-- Messages will appear here -->
-      </div>
-
-      <!-- Chat Stats Bar -->
-      <div class="gradient-card px-3 md:px-4 py-2 flex justify-between text-xs md:text-sm gap-2">
-        <span>Words: <span id="word-count-display" class="text-indigo-400 font-semibold">0</span></span>
-        <span>Messages: <span id="message-count-display" class="text-purple-400 font-semibold">0</span></span>
-        <span id="timer-display" class="text-orange-400 font-semibold hidden">00:00</span>
-      </div>
-
-      <!-- Chat Input -->
-      <div class="gradient-card p-3 md:p-4">
-        <div class="flex gap-2 md:gap-3">
-          <input type="text" id="chat-input" placeholder="Type message... (max 30)" class="flex-1 bg-gray-800/50 border border-gray-600 rounded-lg px-3 py-2 md:py-3 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-white text-sm" maxlength="200">
-          <button onclick="sendMessage()" class="bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-semibold py-2 md:py-3 px-3 md:px-6 rounded-lg transition-all flex-shrink-0 text-sm">
-            Send
-          </button>
-        </div>
-        <p class="text-xs text-gray-500 mt-2">Enter to send • <span id="word-limit-indicator">0/30 words</span></p>
-      </div>
-
-      <!-- End Chat Button -->
-      <div class="p-3 md:p-4">
-        <button onclick="endChat()" class="w-full bg-gradient-to-r from-red-600 to-pink-600 hover:from-red-500 hover:to-pink-500 text-white font-semibold py-2 md:py-3 px-6 rounded-lg transition-all text-sm md:text-base">
-          🛑 End Chat & Save Earnings
-        </button>
-      </div>
-    </div>
-
-    <!-- Blog Tasks Page -->
-    <div id="blog-tasks-page" class="hidden w-full p-3 md:p-4 animate-fade-in">
-      <div class="flex items-center mb-6 gap-2 md:gap-4">
-        <button onclick="showPage('dashboard')" class="p-2 rounded-lg bg-gray-800/50 hover:bg-gray-700/50 mr-2 flex-shrink-0">
-          <svg class="w-5 h-5 md:w-6 md:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
-          </svg>
-        </button>
-        <img src="https://s.ci.co.ke/FTw0zYS" alt="Logo" class="w-7 h-7 md:w-8 md:h-8 flex-shrink-0" loading="lazy" onerror="this.style.background='linear-gradient(135deg, #6366f1, #8b5cf6)';">
-        <h2 class="font-futuristic text-lg md:text-xl font-bold truncate">Blog Tasks</h2>
-      </div>
-
-      <!-- Blog Tasks List -->
-      <div id="blog-tasks-list" class="space-y-3 md:space-y-4">
-        <!-- Tasks will be rendered here -->
-      </div>
-    </div>
-
-    <!-- Blog Editor Page -->
-    <div id="blog-editor-page" class="hidden w-full p-3 md:p-4 animate-fade-in">
-      <div class="flex items-center mb-6 gap-2 md:gap-4">
-        <button onclick="showPage('blog-tasks')" class="p-2 rounded-lg bg-gray-800/50 hover:bg-gray-700/50 mr-2 flex-shrink-0">
-          <svg class="w-5 h-5 md:w-6 md:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
-          </svg>
-        </button>
-        <img src="https://s.ci.co.ke/FTw0zYS" alt="Logo" class="w-7 h-7 md:w-8 md:h-8 flex-shrink-0" loading="lazy" onerror="this.style.background='linear-gradient(135deg, #6366f1, #8b5cf6)';">
-        <h2 class="font-futuristic text-lg md:text-xl font-bold truncate">Write Blog</h2>
-      </div>
-
-      <!-- Task Info -->
-      <div class="gradient-card rounded-xl p-4 mb-6">
-        <p class="text-xs md:text-sm text-gray-400">Topic</p>
-        <h3 id="editor-topic" class="font-semibold text-base md:text-lg mb-2">Topic Title</h3>
-        <div class="flex justify-between text-xs md:text-sm gap-3">
-          <span>Required: <span id="editor-word-req" class="text-indigo-400">500</span> words</span>
-          <span>Reward: <span id="editor-reward" class="text-green-400">$10.00</span></span>
-        </div>
-      </div>
-
-      <!-- Editor -->
-      <div class="gradient-card rounded-xl p-4 mb-4">
-        <input type="text" id="blog-title-input" placeholder="Enter your blog title..." class="w-full bg-transparent border-b border-gray-600 pb-2 mb-4 focus:outline-none focus:border-indigo-500 text-lg md:text-xl font-semibold text-sm">
-        <textarea id="blog-content-input" placeholder="Start writing your blog here..." class="w-full bg-transparent min-h-48 md:min-h-64 focus:outline-none resize-none text-sm" rows="12"></textarea>
-      </div>
-
-      <!-- Word Count -->
-      <div class="flex justify-between items-center mb-4 text-xs md:text-sm">
-        <span class="text-gray-400">Word count: <span id="blog-word-count" class="text-indigo-400 font-semibold">0</span></span>
-        <span id="blog-status" class="text-yellow-400 text-xs md:text-sm">Need more words</span>
-      </div>
-
-      <!-- Submit Button -->
-      <button id="submit-blog-btn" onclick="submitBlog()" disabled class="w-full bg-gray-600 text-gray-400 font-semibold py-2 md:py-3 px-6 rounded-lg cursor-not-allowed text-sm md:text-base">
-        Submit Blog
-      </button>
-    </div>
-
-    <!-- Earnings Page -->
-    <div id="earnings-page" class="hidden w-full p-3 md:p-4 animate-fade-in">
-      <div class="flex items-center mb-6 gap-2 md:gap-4">
-        <button onclick="showPage('dashboard')" class="p-2 rounded-lg bg-gray-800/50 hover:bg-gray-700/50 mr-2 flex-shrink-0">
-          <svg class="w-5 h-5 md:w-6 md:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
-          </svg>
-        </button>
-        <img src="https://s.ci.co.ke/FTw0zYS" alt="Logo" class="w-7 h-7 md:w-8 md:h-8 flex-shrink-0" loading="lazy" onerror="this.style.background='linear-gradient(135deg, #6366f1, #8b5cf6)';">
-        <h2 class="font-futuristic text-lg md:text-xl font-bold truncate">Earnings</h2>
-      </div>
-
-      <!-- Earnings Summary -->
-      <div class="gradient-card rounded-2xl p-6 mb-6 text-center">
-        <p class="text-gray-400 mb-2 text-sm md:text-base">Total Balance</p>
-        <p class="font-futuristic text-4xl md:text-5xl font-bold bg-gradient-to-r from-green-400 to-emerald-400 bg-clip-text text-transparent">
-          $<span id="earnings-total">0.00</span>
-        </p>
-        <p class="text-gray-400 mt-2 text-xs md:text-sm">KSH <span id="earnings-total-ksh">0</span></p>
-      </div>
-
-      <!-- Breakdown -->
-      <div class="grid grid-cols-2 gap-3 md:gap-4 mb-6">
-        <div class="gradient-card rounded-xl p-3 md:p-4">
-          <div class="flex items-center mb-2 gap-2">
-            <span class="text-xl md:text-2xl">💬</span>
-            <span class="text-gray-400 text-xs md:text-sm">Chats</span>
-          </div>
-          <p class="font-futuristic text-lg md:text-2xl font-bold text-green-400">$<span id="earnings-chat">0.00</span></p>
-        </div>
-        <div class="gradient-card rounded-xl p-3 md:p-4">
-          <div class="flex items-center mb-2 gap-2">
-            <span class="text-xl md:text-2xl">✍️</span>
-            <span class="text-gray-400 text-xs md:text-sm">Blogs</span>
-          </div>
-          <p class="font-futuristic text-lg md:text-2xl font-bold text-blue-400">$<span id="earnings-blog">0.00</span></p>
-        </div>
-      </div>
-
-      <!-- Withdrawn Amount -->
-      <div class="gradient-card rounded-xl p-4 mb-6">
-        <div class="flex justify-between items-center">
-          <span class="text-gray-400 text-sm">Total Withdrawn</span>
-          <span class="font-futuristic text-lg md:text-xl text-orange-400">$<span id="earnings-withdrawn">0.00</span></span>
-        </div>
-      </div>
-
-      <!-- Recent Activity -->
-      <h3 class="font-semibold text-sm md:text-base mb-4">Recent Activity</h3>
-      <div id="earnings-history" class="space-y-2 md:space-y-3 max-h-96 overflow-y-auto">
-        <p class="text-gray-500 text-center py-8 text-xs md:text-sm">No activity yet. Start earning!</p>
-      </div>
-    </div>
-
-    <!-- Withdraw Page -->
-    <div id="withdraw-page" class="hidden w-full p-3 md:p-4 animate-fade-in">
-      <div class="flex items-center mb-6 gap-2 md:gap-4">
-        <button onclick="showPage('dashboard')" class="p-2 rounded-lg bg-gray-800/50 hover:bg-gray-700/50 mr-2 flex-shrink-0">
-          <svg class="w-5 h-5 md:w-6 md:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
-          </svg>
-        </button>
-        <img src="https://s.ci.co.ke/FTw0zYS" alt="Logo" class="w-7 h-7 md:w-8 md:h-8 flex-shrink-0" loading="lazy" onerror="this.style.background='linear-gradient(135deg, #6366f1, #8b5cf6)';">
-        <h2 class="font-futuristic text-lg md:text-xl font-bold truncate">Withdraw</h2>
-      </div>
-
-      <!-- Available Balance -->
-      <div class="gradient-card rounded-2xl p-6 mb-6 text-center">
-        <p class="text-gray-400 mb-2 text-sm md:text-base">Available Balance</p>
-        <p class="font-futuristic text-3xl md:text-4xl font-bold text-green-400">$<span id="withdraw-balance">0.00</span></p>
-        <p class="text-gray-400 mt-1 text-xs md:text-sm">KSH <span id="withdraw-balance-ksh">0</span></p>
-      </div>
-
-      <!-- Withdraw Form -->
-      <form id="withdraw-form" class="gradient-card rounded-xl p-4 md:p-6 space-y-4">
-        <div>
-          <label class="block text-xs md:text-sm font-medium text-gray-300 mb-2">Amount to Withdraw ($)</label>
-          <input type="number" id="withdraw-amount" min="10" step="0.01" required class="w-full bg-gray-800/50 border border-gray-600 rounded-lg px-3 md:px-4 py-2 md:py-3 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-white text-sm" placeholder="Minimum $10">
-        </div>
-        <div>
-          <label class="block text-xs md:text-sm font-medium text-gray-300 mb-2">Payment Method</label>
-          <select id="withdraw-method" required class="w-full bg-gray-800/50 border border-gray-600 rounded-lg px-3 md:px-4 py-2 md:py-3 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-white text-sm">
-            <option value="">Select method</option>
-            <option value="mpesa">M-Pesa</option>
-            <option value="paypal">PayPal</option>
-            <option value="bank">Bank Transfer</option>
-            <option value="crypto">Cryptocurrency</option>
-          </select>
-        </div>
-        <div>
-          <label class="block text-xs md:text-sm font-medium text-gray-300 mb-2">Account Details</label>
-          <input type="text" id="withdraw-account" required class="w-full bg-gray-800/50 border border-gray-600 rounded-lg px-3 md:px-4 py-2 md:py-3 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-white text-sm" placeholder="Phone/Email/Account number">
-        </div>
-        <button type="submit" class="glow-btn w-full bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-500 hover:to-emerald-500 text-white font-bold py-2 md:py-3 px-6 rounded-xl transition-all text-sm md:text-base">
-          💸 Request Withdrawal
-        </button>
+     </div><!-- Register Form -->
+     <div id="register-form" class="glass rounded-2xl p-6 hidden fade-in">
+      <h2 class="text-xl font-semibold mb-6 text-center">Create Account</h2>
+      <form id="register-form-element" class="space-y-4">
+       <div><label for="reg-username" class="block text-sm text-gray-400 mb-2">Username</label> <input type="text" id="reg-username" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-indigo-500 transition" placeholder="johndoe">
+       </div>
+       <div><label for="reg-email" class="block text-sm text-gray-400 mb-2">Email</label> <input type="email" id="reg-email" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-indigo-500 transition" placeholder="your@email.com">
+       </div>
+       <div><label for="reg-password" class="block text-sm text-gray-400 mb-2">Password</label> <input type="password" id="reg-password" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-indigo-500 transition" placeholder="••••••••">
+       </div>
+       <div><label for="reg-confirm" class="block text-sm text-gray-400 mb-2">Confirm Password</label> <input type="password" id="reg-confirm" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-indigo-500 transition" placeholder="••••••••">
+       </div><button type="submit" class="w-full bg-gradient-to-r from-indigo-500 to-purple-600 rounded-xl py-3 font-semibold hover:opacity-90 transition glow"> Create Account </button>
       </form>
-
-      <p class="text-center text-gray-500 text-xs md:text-sm mt-4">Processing time: 24-48 hours</p>
+      <div class="mt-4 text-center"><button id="show-login" class="text-indigo-400 hover:text-indigo-300 text-sm">Already have an account? Sign in</button>
+      </div>
+     </div><!-- Forgot Password Form -->
+     <div id="forgot-form" class="glass rounded-2xl p-6 hidden fade-in">
+      <h2 class="text-xl font-semibold mb-6 text-center">Reset Password</h2>
+      <form id="forgot-form-element" class="space-y-4">
+       <div><label for="forgot-email" class="block text-sm text-gray-400 mb-2">Email</label> <input type="email" id="forgot-email" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-indigo-500 transition" placeholder="your@email.com">
+       </div><button type="submit" class="w-full bg-gradient-to-r from-indigo-500 to-purple-600 rounded-xl py-3 font-semibold hover:opacity-90 transition glow"> Send Reset Link </button>
+      </form>
+      <div class="mt-4 text-center"><button id="back-to-login" class="text-indigo-400 hover:text-indigo-300 text-sm">Back to login</button>
+      </div>
+     </div>
     </div>
-
-    <!-- Profile Page -->
-    <div id="profile-page" class="hidden w-full p-3 md:p-4 animate-fade-in">
-      <div class="flex items-center mb-6 gap-2 md:gap-4">
-        <button onclick="showPage('dashboard')" class="p-2 rounded-lg bg-gray-800/50 hover:bg-gray-700/50 mr-2 flex-shrink-0">
-          <svg class="w-5 h-5 md:w-6 md:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+   </div><!-- Welcome Bonus Modal -->
+   <div id="welcome-bonus-modal" class="fixed inset-0 bg-black/70 z-50 hidden flex items-center justify-center p-4">
+    <div class="w-full max-w-md glass rounded-2xl p-8 max-h-screen overflow-y-auto">
+     <div class="text-center mb-6">
+      <div class="w-16 h-16 rounded-full bg-gradient-to-br from-green-500 to-emerald-600 flex items-center justify-center mx-auto mb-4">
+       <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+       </svg>
+      </div>
+      <h2 class="text-2xl font-bold mb-2">🎉 Welcome Bonus!</h2>
+      <p class="text-gray-400 mb-6">Your account has been created successfully</p>
+     </div>
+     <div class="bg-green-500/10 border border-green-500/30 rounded-xl p-4 mb-6">
+      <div class="flex items-center justify-between mb-4">
+       <p class="text-sm text-gray-400">Welcome Bonus Credited</p>
+       <p class="text-2xl font-bold text-green-400">$7.00</p>
+      </div>
+      <p class="text-xs text-gray-500 leading-relaxed mb-3">💡 <strong>Limited Offer:</strong> This bonus can only be withdrawn <strong>AFTER</strong> you upgrade to Premium.</p>
+      <p class="text-xs text-gray-500 leading-relaxed">🔒 <strong>Confidentiality Reminder:</strong> Please maintain strict confidentiality about your account, payment details, and earnings. Do not share your credentials with anyone.</p>
+     </div><button id="close-welcome-bonus" onclick="closeWelcomeBonusModal()" class="w-full bg-gradient-to-r from-indigo-500 to-purple-600 rounded-xl py-3 font-semibold hover:opacity-90 transition glow"> Continue to Dashboard </button>
+    </div>
+   </div><!-- Premium Setup Modal -->
+   <div id="premium-setup-modal" class="fixed inset-0 bg-black/70 z-50 hidden flex items-center justify-center p-4">
+    <div class="w-full max-w-md glass rounded-2xl p-8 max-h-screen overflow-y-auto"><!-- Setup Steps Section -->
+     <div id="setup-steps-section" class="space-y-6">
+      <div class="text-center">
+       <h2 class="text-2xl font-bold mb-2">Account Setup</h2>
+       <p class="text-gray-400">Initializing your premium account...</p>
+      </div><!-- Progress Circle -->
+      <div class="flex justify-center mb-8">
+       <div class="relative w-32 h-32">
+        <svg class="w-32 h-32" viewbox="0 0 120 120"><circle cx="60" cy="60" r="54" fill="none" stroke="rgba(99, 102, 241, 0.2)" stroke-width="3" /> <circle id="progress-circle" class="progress-ring-circle" cx="60" cy="60" r="54" fill="none" stroke="#6366f1" stroke-width="3" stroke-linecap="round" />
+        </svg>
+        <div class="absolute inset-0 flex items-center justify-center"><span id="progress-text" class="text-2xl font-bold text-indigo-400">0%</span>
+        </div>
+       </div>
+      </div><!-- Setup Steps -->
+      <div class="space-y-3">
+       <div id="step-1" class="step-item flex items-start gap-3 p-3 rounded-xl bg-white/5">
+        <div class="w-6 h-6 rounded-full bg-indigo-500/30 flex items-center justify-center flex-shrink-0 mt-1">
+         <svg class="w-4 h-4 text-indigo-400" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+         </svg>
+        </div>
+        <div>
+         <p class="font-semibold text-white">Verifying Account</p>
+         <p class="text-xs text-gray-500 mt-1">Checking your credentials...</p>
+        </div>
+       </div>
+       <div id="step-2" class="step-item flex items-start gap-3 p-3 rounded-xl bg-white/5 opacity-50">
+        <div class="w-6 h-6 rounded-full bg-white/20 flex items-center justify-center flex-shrink-0 mt-1">
+         <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+         </svg>
+        </div>
+        <div>
+         <p class="font-semibold text-white">Setting Up Payment</p>
+         <p class="text-xs text-gray-500 mt-1">Configuring payment methods...</p>
+        </div>
+       </div>
+       <div id="step-3" class="step-item flex items-start gap-3 p-3 rounded-xl bg-white/5 opacity-50">
+        <div class="w-6 h-6 rounded-full bg-white/20 flex items-center justify-center flex-shrink-0 mt-1">
+         <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+         </svg>
+        </div>
+        <div>
+         <p class="font-semibold text-white">Finalizing Setup</p>
+         <p class="text-xs text-gray-500 mt-1">Preparing your dashboard...</p>
+        </div>
+       </div>
+      </div>
+     </div><!-- Failed Section -->
+     <div id="setup-failed-section" class="hidden space-y-6">
+      <div class="text-center">
+       <div class="w-16 h-16 rounded-full bg-red-500/20 flex items-center justify-center mx-auto mb-4">
+        <svg class="w-8 h-8 text-red-400" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4v2m0-10a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+       </div>
+       <h2 class="text-2xl font-bold mb-2">Unlock Premium Access</h2>
+       <p class="text-gray-400">Upgrade now to start earning from chats</p>
+      </div>
+      <div class="bg-indigo-500/10 border border-indigo-500/30 rounded-xl p-4">
+       <h3 class="font-semibold mb-2 flex items-center gap-2">
+        <svg class="w-5 h-5 text-indigo-400" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+        </svg> Premium Features</h3>
+       <p class="text-sm text-gray-300 mb-3">Upgrade to Chat Hero Premium for only <span class="font-bold text-green-400">KSH 500</span>:</p>
+       <ul class="text-sm text-gray-400 space-y-1 ml-6">
+        <li>✓ Chat with unlimited clients</li>
+        <li>✓ 2x earnings multiplier</li>
+        <li>✓ Withdraw welcome bonus ($7)</li>
+        <li>✓ Priority support</li>
+        <li>✓ Advanced analytics</li>
+       </ul>
+      </div><button onclick="showPaymentSection()" class="w-full block bg-gradient-to-r from-indigo-500 to-purple-600 rounded-xl py-3 font-semibold hover:opacity-90 transition glow text-center"> 🚀 Upgrade Now - KSH 500 </button>
+     </div><!-- Payment Section -->
+     <div id="payment-section" class="hidden space-y-6">
+      <div class="text-center mb-4">
+       <div class="w-12 h-12 rounded-full bg-green-500/20 flex items-center justify-center mx-auto mb-3">
+        <svg class="w-6 h-6 text-green-400" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
+        </svg>
+       </div>
+       <h2 class="text-2xl font-bold">Verify Payment</h2>
+       <p class="text-gray-400 text-sm mt-1">One-time payment - KSH 500</p>
+      </div>
+      <div class="space-y-3">
+       <div class="flex items-center justify-between p-3 bg-white/5 rounded-lg"><span class="text-sm">Base Price</span> <span class="font-semibold">KSH 500</span>
+       </div>
+       <div class="flex items-center justify-between p-3 bg-indigo-500/20 rounded-lg border border-indigo-500/30"><span class="font-semibold">Total Due</span> <span class="text-lg font-bold text-indigo-400">KSH 500</span>
+       </div>
+      </div>
+      <div class="bg-blue-500/10 border border-blue-500/30 rounded-xl p-4 space-y-2">
+       <h3 class="font-semibold text-blue-400 flex items-center gap-2">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg> Payment Details</h3>
+       <div class="text-xs text-gray-400 space-y-1">
+        <p><strong>Amount:</strong> KSH 500</p>
+        <p><strong>Recipient:</strong> Lipana Technologies Limited</p>
+        <p><strong>Note:</strong> Keep payment receipt for verification</p>
+       </div>
+      </div>
+      <div class="space-y-2"><label class="block text-sm text-gray-400 mb-2">Paste full payment message:</label> <textarea id="payment-code-input" rows="4" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-indigo-500 transition resize-none text-xs placeholder-gray-600" placeholder="Paste your complete payment message from your bank or M-Pesa..."></textarea>
+       <p class="text-xs text-gray-500">Include date, amount, recipient, and transaction reference</p>
+      </div><!-- Payment Message Verification -->
+      <div id="payment-verification" class="hidden space-y-2 bg-white/5 rounded-xl p-3">
+       <h3 class="text-sm font-semibold text-gray-300">Message Details:</h3>
+       <div class="space-y-1 text-xs text-gray-400">
+        <p>📅 <strong>Date:</strong> <span id="verify-date">-</span></p>
+        <p>💰 <strong>Amount:</strong> <span id="verify-amount">-</span></p>
+        <p>👤 <strong>Recipient:</strong> <span id="verify-recipient">-</span></p>
+       </div>
+      </div>
+      <div class="grid grid-cols-2 gap-3"><button id="verify-payment-btn" class="bg-green-500/20 hover:bg-green-500/30 text-green-400 rounded-xl py-3 text-sm font-medium transition"> ✓ Verify </button> <button id="pay-now-btn" onclick="window.open('https://lipana.dev/pay/chat-hero', '_blank')" class="bg-gradient-to-r from-indigo-500 to-purple-600 hover:opacity-90 rounded-xl py-3 text-sm font-medium transition"> 💳 Pay Now </button>
+      </div><button id="cancel-payment-btn" class="w-full bg-white/5 hover:bg-white/10 rounded-xl py-2 text-sm font-medium transition text-gray-300"> Cancel </button>
+     </div>
+    </div>
+   </div><!-- Main Dashboard -->
+   <div id="dashboard" class="h-full w-full hidden"><!-- Mobile Header -->
+    <header class="fixed top-0 left-0 right-0 z-40 glass border-b border-white/10">
+     <div class="flex items-center justify-between px-4 py-3"><button id="menu-toggle" class="p-2 hover:bg-white/10 rounded-xl transition">
+       <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+       </svg></button>
+      <h1 class="brand text-xl font-bold">Chat Hero</h1>
+      <div class="flex items-center gap-2"><button id="notif-btn" class="p-2 hover:bg-white/10 rounded-xl transition relative">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+        </svg><span id="notif-badge" class="absolute -top-1 -right-1 w-5 h-5 bg-red-500 rounded-full text-xs flex items-center justify-center hidden">0</span> </button>
+      </div>
+     </div>
+    </header><!-- Sidebar Overlay -->
+    <div id="sidebar-overlay" class="fixed inset-0 bg-black/50 z-40 hidden" onclick="toggleSidebar()"></div><!-- Sidebar -->
+    <aside id="sidebar" class="fixed top-0 left-0 h-full w-72 glass border-r border-white/10 z-50 transform -translate-x-full transition-transform duration-300">
+     <div class="flex flex-col h-full"><!-- User Profile Header -->
+      <div class="p-4 border-b border-white/10">
+       <div class="flex items-center gap-3">
+        <div class="relative"><img id="sidebar-avatar" src="https://ui-avatars.com/api/?name=User&amp;background=6366f1&amp;color=fff" class="w-12 h-12 rounded-full object-cover"> <span id="sidebar-status" class="absolute bottom-0 right-0 w-3 h-3 bg-green-500 rounded-full border-2 border-gray-900 pulse-online"></span>
+        </div>
+        <div class="flex-1 min-w-0">
+         <p id="sidebar-name" class="font-semibold truncate">User Name</p>
+         <p class="text-sm text-gray-400 truncate"><span id="sidebar-balance">$0.00</span> Balance</p>
+        </div>
+       </div>
+      </div><!-- Navigation -->
+      <nav class="flex-1 overflow-y-auto scrollbar-thin p-2"><button onclick="showSection('home')" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/10 transition text-left" data-section="home">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+        </svg><span>Dashboard</span> </button> <button onclick="showSection('profile')" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/10 transition text-left" data-section="profile">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+        </svg><span>Profile</span> </button> <button onclick="showSection('clients')" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/10 transition text-left" data-section="clients">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+        </svg><span>Clients</span> </button> <button onclick="showSection('chats')" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/10 transition text-left" data-section="chats">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+        </svg><span>Chat Sessions</span> </button> <button onclick="showSection('earnings')" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/10 transition text-left" data-section="earnings">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg><span>Earnings</span> </button> <button onclick="showSection('payment-mode')" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/10 transition text-left" data-section="payment-mode">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+        </svg><span>Payment Mode</span> </button> <button onclick="showSection('wallet')" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/10 transition text-left" data-section="wallet">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
+        </svg><span>Wallet</span> </button> <button onclick="showSection('withdraw')" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/10 transition text-left" data-section="withdraw">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z" />
+        </svg><span>Withdraw Funds</span> </button> <button onclick="showSection('transactions')" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/10 transition text-left" data-section="transactions">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 012-2h2a2 2 0 012 2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" />
+        </svg><span>Transactions</span> </button> <button onclick="showSection('support')" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/10 transition text-left" data-section="support">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z" />
+        </svg><span>Support</span> </button> <button onclick="showSection('settings')" class="nav-item w-full flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/10 transition text-left" data-section="settings">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
+        </svg><span>Settings</span> </button>
+      </nav><!-- Logout -->
+      <div class="p-4 border-t border-white/10"><button onclick="logout()" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl bg-red-500/20 hover:bg-red-500/30 transition text-red-400">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+        </svg><span>Logout</span> </button>
+      </div>
+     </div>
+    </aside><!-- Main Content Area -->
+    <main class="pt-16 h-full overflow-y-auto scrollbar-thin"><!-- Home Section -->
+     <section id="section-home" class="section p-4 fade-in">
+      <div class="max-w-4xl mx-auto space-y-6">
+       <div class="section-header">
+        <h1 class="text-2xl font-bold">Dashboard</h1><img src="https://logo.top" alt="Logo" class="section-logo" loading="lazy" onerror="this.style.display='none';">
+       </div><!-- Welcome Card -->
+       <div class="glass rounded-2xl p-6">
+        <h2 class="text-2xl font-bold mb-2">Welcome back, <span id="welcome-name">User</span>! 👋</h2>
+        <p class="text-gray-400">Here's your activity overview</p>
+       </div><!-- Stats Grid -->
+       <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="glass rounded-2xl p-4">
+         <div class="flex items-center gap-3 mb-2">
+          <div class="w-10 h-10 rounded-xl bg-green-500/20 flex items-center justify-center">
+           <svg class="w-5 h-5 text-green-400" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+           </svg>
+          </div>
+         </div>
+         <p class="text-2xl font-bold" id="stat-balance">$0.00</p>
+         <p class="text-sm text-gray-400">Wallet Balance</p>
+        </div>
+        <div class="glass rounded-2xl p-4">
+         <div class="flex items-center gap-3 mb-2">
+          <div class="w-10 h-10 rounded-xl bg-indigo-500/20 flex items-center justify-center">
+           <svg class="w-5 h-5 text-indigo-400" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+           </svg>
+          </div>
+         </div>
+         <p class="text-2xl font-bold" id="stat-chats">0</p>
+         <p class="text-sm text-gray-400">Total Chats</p>
+        </div>
+        <div class="glass rounded-2xl p-4">
+         <div class="flex items-center gap-3 mb-2">
+          <div class="w-10 h-10 rounded-xl bg-purple-500/20 flex items-center justify-center">
+           <svg class="w-5 h-5 text-purple-400" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+           </svg>
+          </div>
+         </div>
+         <p class="text-2xl font-bold" id="stat-earnings">$0.00</p>
+         <p class="text-sm text-gray-400">Total Earnings</p>
+        </div>
+        <div class="glass rounded-2xl p-4">
+         <div class="flex items-center gap-3 mb-2">
+          <div class="w-10 h-10 rounded-xl bg-yellow-500/20 flex items-center justify-center">
+           <svg class="w-5 h-5 text-yellow-400" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+           </svg>
+          </div>
+         </div>
+         <p class="text-2xl font-bold" id="stat-mode">Per Message</p>
+         <p class="text-sm text-gray-400">Payment Mode</p>
+        </div>
+       </div><!-- Online Clients -->
+       <div class="glass rounded-2xl p-6">
+        <div class="flex items-center justify-between mb-4">
+         <h3 class="text-lg font-semibold">Online Clients</h3><button onclick="showSection('clients')" class="text-indigo-400 text-sm hover:text-indigo-300">View All</button>
+        </div>
+        <div id="online-clients-preview" class="flex flex-wrap gap-3"><!-- Populated by JS -->
+        </div>
+       </div><!-- Quick Actions -->
+       <div class="grid grid-cols-2 gap-4"><button onclick="showSection('clients')" class="glass rounded-2xl p-6 hover:bg-white/10 transition text-left">
+         <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center mb-4">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
           </svg>
-        </button>
-        <img src="https://s.ci.co.ke/FTw0zYS" alt="Logo" class="w-7 h-7 md:w-8 md:h-8 flex-shrink-0" loading="lazy" onerror="this.style.background='linear-gradient(135deg, #6366f1, #8b5cf6)';">
-        <h2 class="font-futuristic text-lg md:text-xl font-bold truncate">Profile</h2>
-      </div>
-
-      <!-- Profile Card -->
-      <div class="gradient-card rounded-2xl p-6 text-center mb-6">
-        <div class="w-20 h-20 md:w-24 md:h-24 bg-gradient-to-r from-indigo-600 to-purple-600 rounded-full mx-auto mb-4 flex items-center justify-center text-3xl md:text-4xl">
-          👤
-        </div>
-        <h3 id="profile-username" class="font-futuristic text-xl md:text-2xl font-bold mb-1">Username</h3>
-        <p id="profile-email" class="text-gray-400 text-xs md:text-sm mb-4">email@example.com</p>
-        <div id="verification-badge" class="hidden inline-flex items-center bg-green-600/20 text-green-400 px-3 py-1 rounded-full text-xs md:text-sm">
-          ✓ Verified
-        </div>
-      </div>
-
-      <!-- Stats -->
-      <div class="grid grid-cols-3 gap-2 md:gap-3 mb-6">
-        <div class="gradient-card rounded-xl p-3 text-center">
-          <p class="text-xl md:text-2xl font-bold text-indigo-400" id="profile-chats">0</p>
-          <p class="text-xs text-gray-400">Chats</p>
-        </div>
-        <div class="gradient-card rounded-xl p-3 text-center">
-          <p class="text-xl md:text-2xl font-bold text-purple-400" id="profile-blogs">0</p>
-          <p class="text-xs text-gray-400">Blogs</p>
-        </div>
-        <div class="gradient-card rounded-xl p-3 text-center">
-          <p class="text-xl md:text-2xl font-bold text-green-400">$<span id="profile-earned">0</span></p>
-          <p class="text-xs text-gray-400">Earned</p>
-        </div>
-      </div>
-    </div>
-
-    <!-- Support Page -->
-    <div id="support-page" class="hidden w-full p-3 md:p-4 animate-fade-in">
-      <div class="flex items-center mb-6 gap-2 md:gap-4">
-        <button onclick="showPage('dashboard')" class="p-2 rounded-lg bg-gray-800/50 hover:bg-gray-700/50 mr-2 flex-shrink-0">
-          <svg class="w-5 h-5 md:w-6 md:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+         </div><h4 class="font-semibold mb-1">Start Chatting</h4><p class="text-sm text-gray-400">Connect with clients</p></button> <button onclick="showSection('withdraw')" class="glass rounded-2xl p-6 hover:bg-white/10 transition text-left">
+         <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-green-500 to-emerald-600 flex items-center justify-center mb-4">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z" />
           </svg>
-        </button>
-        <img src="https://s.ci.co.ke/FTw0zYS" alt="Logo" class="w-7 h-7 md:w-8 md:h-8 flex-shrink-0" loading="lazy" onerror="this.style.background='linear-gradient(135deg, #6366f1, #8b5cf6)';">
-        <h2 class="font-futuristic text-lg md:text-xl font-bold truncate">Help & Support</h2>
+         </div><h4 class="font-semibold mb-1">Withdraw Funds</h4><p class="text-sm text-gray-400">Cash out earnings</p></button>
+       </div>
       </div>
-
-      <!-- FAQ -->
-      <div class="gradient-card rounded-xl p-4 md:p-6 mb-6">
-        <h3 class="font-semibold text-sm md:text-base mb-4">Frequently Asked Questions</h3>
-        <div class="space-y-2 md:space-y-3 text-sm">
-          <details class="bg-gray-800/30 rounded-lg p-3">
-            <summary class="cursor-pointer font-medium text-sm">How do I earn from chatting?</summary>
-            <p class="text-gray-400 text-xs md:text-sm mt-2">Select a payment mode (per word or per minute), choose a chat partner, and start chatting. Your earnings are calculated automatically.</p>
-          </details>
-          <details class="bg-gray-800/30 rounded-lg p-3">
-            <summary class="cursor-pointer font-medium text-sm">How do blog earnings work?</summary>
-            <p class="text-gray-400 text-xs md:text-sm mt-2">Choose a blog topic, write the required number of words, and submit. Upon approval, you'll receive the stated reward.</p>
-          </details>
-          <details class="bg-gray-800/30 rounded-lg p-3">
-            <summary class="cursor-pointer font-medium text-sm">When can I withdraw?</summary>
-            <p class="text-gray-400 text-xs md:text-sm mt-2">You can withdraw once you have a minimum of $10. Withdrawals are processed within 24-48 hours.</p>
-          </details>
+     </section><!-- Profile Section -->
+     <section id="section-profile" class="section p-4 hidden fade-in">
+      <div class="max-w-2xl mx-auto space-y-6">
+       <div class="section-header mb-6">
+        <h1 class="text-2xl font-bold">Edit Profile</h1><img src="https://logo.top" alt="Logo" class="section-logo" loading="lazy" onerror="this.style.display='none';">
+       </div>
+       <div class="glass rounded-2xl p-6">
+        <form id="profile-form" class="space-y-4">
+         <div class="flex flex-col items-center mb-6">
+          <div class="relative"><img id="profile-picture-preview" src="https://ui-avatars.com/api/?name=User&amp;background=6366f1&amp;color=fff" class="w-24 h-24 rounded-full object-cover border-4 border-indigo-500"> <label class="absolute bottom-0 right-0 w-8 h-8 bg-indigo-500 rounded-full flex items-center justify-center cursor-pointer hover:bg-indigo-600 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg><input type="file" id="profile-picture-input" class="hidden" accept="image/*"> </label>
+          </div>
+          <p class="text-sm text-gray-400 mt-2">Click to change photo</p>
+         </div>
+         <div><label class="block text-sm text-gray-400 mb-2">Display Name</label> <input type="text" id="profile-display-name" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-indigo-500 transition">
+         </div>
+         <div><label class="block text-sm text-gray-400 mb-2">Bio</label> <textarea id="profile-bio" rows="3" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-indigo-500 transition resize-none"></textarea>
+         </div>
+         <div><label class="block text-sm text-gray-400 mb-2">Language</label> <select id="profile-language" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-indigo-500 transition"> <option value="en">English</option> <option value="es">Spanish</option> <option value="fr">French</option> <option value="de">German</option> <option value="jp">Japanese</option> </select>
+         </div>
+         <div><label class="block text-sm text-gray-400 mb-2">Availability Status</label>
+          <div class="flex gap-4"><label class="flex items-center gap-2 cursor-pointer"> <input type="radio" name="availability" value="online" class="w-4 h-4 text-indigo-500"> <span class="flex items-center gap-2"><span class="w-2 h-2 bg-green-500 rounded-full"></span> Online</span> </label> <label class="flex items-center gap-2 cursor-pointer"> <input type="radio" name="availability" value="offline" class="w-4 h-4 text-indigo-500"> <span class="flex items-center gap-2"><span class="w-2 h-2 bg-gray-500 rounded-full"></span> Offline</span> </label>
+          </div>
+         </div><button type="submit" class="w-full bg-gradient-to-r from-indigo-500 to-purple-600 rounded-xl py-3 font-semibold hover:opacity-90 transition glow"> Save Changes </button>
+        </form>
+       </div>
+      </div>
+     </section><!-- Clients Section -->
+     <section id="section-clients" class="section p-4 hidden fade-in">
+      <div class="max-w-4xl mx-auto space-y-6">
+       <div class="section-header mb-6">
+        <h1 class="text-2xl font-bold">Available Clients</h1><img src="https://logo.top" alt="Logo" class="section-logo" loading="lazy" onerror="this.style.display='none';">
+       </div>
+       <div class="glass rounded-2xl p-6">
+        <div class="flex gap-2 mb-6"><button id="filter-online" class="px-4 py-2 rounded-xl bg-green-500/20 text-green-400 text-sm font-medium">Online</button> <button id="filter-offline" class="px-4 py-2 rounded-xl bg-white/5 text-gray-400 text-sm font-medium hover:bg-white/10 transition">Offline</button> <button id="filter-all" class="px-4 py-2 rounded-xl bg-white/5 text-gray-400 text-sm font-medium hover:bg-white/10 transition">All</button>
         </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Hamburger Menu Overlay -->
-  <div id="menu-overlay" class="hidden fixed inset-0 z-[90] menu-overlay" onclick="toggleMenu()"></div>
-
-  <!-- Hamburger Menu -->
-  <div id="hamburger-menu" class="fixed top-16 left-0 h-[calc(100%-100px)] w-full max-w-xs gradient-bg z-[95] transform -translate-x-full transition-transform duration-300 overflow-y-auto">
-    <div class="p-4 md:p-6">
-      <div class="flex items-center mb-8 gap-3">
-        <img src="https://s.ci.co.ke/FTw0zYS" alt="Chat Hero Logo" class="w-10 h-10 md:w-12 md:h-12 flex-shrink-0" loading="lazy" onerror="this.style.background='linear-gradient(135deg, #6366f1, #8b5cf6)';">
-        <div class="min-w-0">
-          <h3 class="font-futuristic font-bold text-sm md:text-base truncate">CHAT HERO</h3>
-          <p class="text-xs text-gray-400">Earn by chatting</p>
+        <div id="clients-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"><!-- Populated by JS -->
         </div>
+       </div>
       </div>
-
-      <nav class="space-y-1">
-        <button onclick="showPage('dashboard'); toggleMenu();" class="w-full flex items-center px-3 md:px-4 py-2 md:py-3 rounded-lg hover:bg-gray-700/50 transition-colors text-sm md:text-base">
-          <span class="mr-3 flex-shrink-0">🏠</span> <span class="truncate">Dashboard</span>
-        </button>
-        <button onclick="goToChatProfiles(); toggleMenu();" class="w-full flex items-center px-5 md:px-6 py-2 md:py-3 rounded-lg hover:bg-gray-700/50 transition-colors text-sm md:text-base">
-          <span class="mr-3 flex-shrink-0">💬</span> <span class="truncate">Chat Tasks</span>
-        </button>
-        <button onclick="goToBlogProfiles(); toggleMenu();" class="w-full flex items-center px-5 md:px-6 py-2 md:py-3 rounded-lg hover:bg-gray-700/50 transition-colors text-sm md:text-base">
-          <span class="mr-3 flex-shrink-0">✍️</span> <span class="truncate">Blog Tasks</span>
-        </button>
-        <button onclick="showPage('earnings'); toggleMenu();" class="w-full flex items-center px-3 md:px-4 py-2 md:py-3 rounded-lg hover:bg-gray-700/50 transition-colors text-sm md:text-base">
-          <span class="mr-3 flex-shrink-0">💰</span> <span class="truncate">Earnings</span>
-        </button>
-        <button onclick="showPage('withdraw'); toggleMenu();" class="w-full flex items-center px-3 md:px-4 py-2 md:py-3 rounded-lg hover:bg-gray-700/50 transition-colors text-sm md:text-base">
-          <span class="mr-3 flex-shrink-0">💸</span> <span class="truncate">Withdraw</span>
-        </button>
-        <button onclick="showPage('profile'); toggleMenu();" class="w-full flex items-center px-3 md:px-4 py-2 md:py-3 rounded-lg hover:bg-gray-700/50 transition-colors text-sm md:text-base">
-          <span class="mr-3 flex-shrink-0">👤</span> <span class="truncate">Profile</span>
-        </button>
-        <button onclick="showPage('support'); toggleMenu();" class="w-full flex items-center px-3 md:px-4 py-2 md:py-3 rounded-lg hover:bg-gray-700/50 transition-colors text-sm md:text-base">
-          <span class="mr-3 flex-shrink-0">❓</span> <span class="truncate">Help / Support</span>
-        </button>
-        <hr class="border-gray-700 my-3 md:my-4">
-        <button onclick="logout()" class="w-full flex items-center px-3 md:px-4 py-2 md:py-3 rounded-lg hover:bg-red-600/20 text-red-400 transition-colors text-sm md:text-base">
-          <span class="mr-3 flex-shrink-0">🚪</span> <span class="truncate">Logout</span>
-        </button>
-      </nav>
+     </section><!-- Chat Sessions Section -->
+     <section id="section-chats" class="section p-4 hidden fade-in">
+      <div class="max-w-4xl mx-auto space-y-6">
+       <div class="section-header mb-6">
+        <h1 class="text-2xl font-bold">Chat Sessions</h1><img src="https://logo.top" alt="Logo" class="section-logo" loading="lazy" onerror="this.style.display='none';">
+       </div>
+       <div class="glass rounded-2xl p-6">
+        <div id="chat-sessions-list" class="space-y-3">
+         <p class="text-gray-400 text-center py-8">No chat sessions yet</p>
+        </div>
+       </div>
+      </div>
+     </section><!-- Earnings Section -->
+     <section id="section-earnings" class="section p-4 hidden fade-in">
+      <div class="max-w-4xl mx-auto space-y-6">
+       <div class="section-header mb-6">
+        <h1 class="text-2xl font-bold">Earnings</h1><img src="https://logo.top" alt="Logo" class="section-logo" loading="lazy" onerror="this.style.display='none';">
+       </div>
+       <div class="glass rounded-2xl p-6">
+        <h2 class="text-xl font-bold mb-6">Earnings Overview</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+         <div class="bg-white/5 rounded-xl p-4">
+          <p class="text-sm text-gray-400 mb-1">Total Earnings</p>
+          <p class="text-2xl font-bold text-green-400" id="earnings-total">$0.00</p>
+         </div>
+         <div class="bg-white/5 rounded-xl p-4">
+          <p class="text-sm text-gray-400 mb-1">Message Earnings</p>
+          <p class="text-2xl font-bold text-indigo-400" id="earnings-message">$0.00</p>
+         </div>
+         <div class="bg-white/5 rounded-xl p-4">
+          <p class="text-sm text-gray-400 mb-1">Minute Earnings</p>
+          <p class="text-2xl font-bold text-purple-400" id="earnings-minute">$0.00</p>
+         </div>
+        </div>
+        <div class="bg-white/5 rounded-xl p-4">
+         <h3 class="font-semibold mb-4">Earnings Chart</h3>
+         <div class="h-48 flex items-end gap-2">
+          <div class="flex-1 bg-indigo-500/50 rounded-t" style="height: 30%"></div>
+          <div class="flex-1 bg-indigo-500/50 rounded-t" style="height: 45%"></div>
+          <div class="flex-1 bg-indigo-500/50 rounded-t" style="height: 60%"></div>
+          <div class="flex-1 bg-indigo-500/50 rounded-t" style="height: 40%"></div>
+          <div class="flex-1 bg-indigo-500/50 rounded-t" style="height: 80%"></div>
+          <div class="flex-1 bg-indigo-500/50 rounded-t" style="height: 65%"></div>
+          <div class="flex-1 bg-indigo-500/50 rounded-t" style="height: 90%"></div>
+         </div>
+         <div class="flex justify-between mt-2 text-xs text-gray-500"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+         </div>
+        </div>
+       </div>
+      </div>
+     </section><!-- Payment Mode Section -->
+     <section id="section-payment-mode" class="section p-4 hidden fade-in">
+      <div class="max-w-2xl mx-auto space-y-6">
+       <div class="section-header mb-6">
+        <h1 class="text-2xl font-bold">Payment Mode</h1><img src="https://logo.top" alt="Logo" class="section-logo" loading="lazy" onerror="this.style.display='none';">
+       </div>
+       <div class="glass rounded-2xl p-6">
+        <h2 class="text-xl font-bold mb-6">Payment Mode Settings</h2>
+        <p class="text-gray-400 mb-6">Choose how you want to get paid for your chats. You can only have one payment mode active at a time.</p>
+        <div class="space-y-4"><label id="mode-message" class="block cursor-pointer"> <input type="radio" name="payment-mode" value="per_message" class="hidden peer">
+          <div class="glass rounded-xl p-4 border-2 border-transparent peer-checked:border-indigo-500 peer-checked:bg-indigo-500/10 transition">
+           <div class="flex items-start gap-4">
+            <div class="w-12 h-12 rounded-xl bg-indigo-500/20 flex items-center justify-center flex-shrink-0">
+             <svg class="w-6 h-6 text-indigo-400" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
+             </svg>
+            </div>
+            <div class="flex-1">
+             <h3 class="font-semibold mb-1">Pay Per Message</h3>
+             <p class="text-sm text-gray-400 mb-2">Earn $0.80 for each message sent</p>
+             <ul class="text-sm text-gray-500 space-y-1">
+              <li>• Maximum 50 words per message</li>
+              <li>• Instant earnings calculation</li>
+              <li>• Word counter visible in chat</li>
+             </ul>
+            </div>
+            <div class="text-right">
+             <p class="text-2xl font-bold text-green-400">$0.80</p>
+             <p class="text-xs text-gray-500">per message</p>
+            </div>
+           </div>
+          </div></label> <label id="mode-minute" class="block cursor-pointer"> <input type="radio" name="payment-mode" value="per_minute" class="hidden peer">
+          <div class="glass rounded-xl p-4 border-2 border-transparent peer-checked:border-purple-500 peer-checked:bg-purple-500/10 transition">
+           <div class="flex items-start gap-4">
+            <div class="w-12 h-12 rounded-xl bg-purple-500/20 flex items-center justify-center flex-shrink-0">
+             <svg class="w-6 h-6 text-purple-400" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+             </svg>
+            </div>
+            <div class="flex-1">
+             <h3 class="font-semibold mb-1">Pay Per Minute</h3>
+             <p class="text-sm text-gray-400 mb-2">Earn $30 for each minute of active chat</p>
+             <ul class="text-sm text-gray-500 space-y-1">
+              <li>• Timer starts when chat begins</li>
+              <li>• No word limit per message</li>
+              <li>• Timer pauses when chat ends</li>
+             </ul>
+            </div>
+            <div class="text-right">
+             <p class="text-2xl font-bold text-green-400">$30</p>
+             <p class="text-xs text-gray-500">per minute</p>
+            </div>
+           </div>
+          </div></label>
+        </div><button id="save-payment-mode" class="w-full mt-6 bg-gradient-to-r from-indigo-500 to-purple-600 rounded-xl py-3 font-semibold hover:opacity-90 transition glow"> Save Payment Mode </button>
+       </div>
+      </div>
+     </section><!-- Wallet Section -->
+     <section id="section-wallet" class="section p-4 hidden fade-in">
+      <div class="max-w-2xl mx-auto space-y-6">
+       <div class="section-header mb-6">
+        <h1 class="text-2xl font-bold">Wallet</h1><img src="https://logo.top" alt="Logo" class="section-logo" loading="lazy" onerror="this.style.display='none';">
+       </div>
+       <div class="glass rounded-2xl p-6">
+        <div class="bg-gradient-to-br from-indigo-600 to-purple-700 rounded-2xl p-6 mb-6">
+         <p class="text-sm text-white/70 mb-1">Available Balance</p>
+         <p class="text-4xl font-bold" id="wallet-balance">$0.00</p>
+        </div>
+        <div class="grid grid-cols-2 gap-4 mb-6">
+         <div class="bg-white/5 rounded-xl p-4">
+          <p class="text-sm text-gray-400 mb-1">Pending</p>
+          <p class="text-xl font-semibold" id="wallet-pending">$0.00</p>
+         </div>
+         <div class="bg-white/5 rounded-xl p-4">
+          <p class="text-sm text-gray-400 mb-1">Withdrawn</p>
+          <p class="text-xl font-semibold" id="wallet-withdrawn">$0.00</p>
+         </div>
+        </div>
+        <div id="bonus-status" class="bg-yellow-500/10 border border-yellow-500/30 rounded-xl p-4 mb-6 hidden">
+         <p class="text-sm text-yellow-400 flex items-center gap-2">
+          <svg class="w-4 h-4" fill="currentColor" viewbox="0 0 20 20">
+           <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd" />
+          </svg> Welcome bonus ($7) available after upgrade</p>
+        </div><button onclick="showSection('withdraw')" class="w-full bg-gradient-to-r from-green-500 to-emerald-600 rounded-xl py-3 font-semibold hover:opacity-90 transition"> Withdraw Funds </button>
+       </div>
+      </div>
+     </section><!-- Withdraw Section -->
+     <section id="section-withdraw" class="section p-4 hidden fade-in">
+      <div class="max-w-2xl mx-auto space-y-6">
+       <div class="section-header mb-6">
+        <h1 class="text-2xl font-bold">Withdraw Funds</h1><img src="https://logo.top" alt="Logo" class="section-logo" loading="lazy" onerror="this.style.display='none';">
+       </div>
+       <div class="glass rounded-2xl p-6">
+        <form id="withdraw-form" class="space-y-4">
+         <div><label class="block text-sm text-gray-400 mb-2">Amount</label>
+          <div class="relative"><span class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400">$</span> <input type="number" id="withdraw-amount" min="10" step="0.01" class="w-full bg-white/5 border border-white/10 rounded-xl pl-8 pr-4 py-3 focus:outline-none focus:border-indigo-500 transition" placeholder="0.00">
+          </div>
+          <p class="text-xs text-gray-500 mt-1">Minimum withdrawal: $10.00</p>
+         </div>
+         <div><label class="block text-sm text-gray-400 mb-2">Payment Method</label> <select id="withdraw-method" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-indigo-500 transition"> <option value="mpesa">M-Pesa</option> <option value="paypal">PayPal</option> <option value="bank">Bank Transfer</option> <option value="crypto">Cryptocurrency</option> </select>
+         </div>
+         <div><label class="block text-sm text-gray-400 mb-2">Account Details</label> <input type="text" id="withdraw-account" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-indigo-500 transition" placeholder="your@email.com or phone/wallet address">
+         </div><button type="submit" class="w-full bg-gradient-to-r from-green-500 to-emerald-600 rounded-xl py-3 font-semibold hover:opacity-90 transition"> Request Withdrawal </button>
+        </form>
+       </div>
+      </div>
+     </section><!-- Transactions Section -->
+     <section id="section-transactions" class="section p-4 hidden fade-in">
+      <div class="max-w-4xl mx-auto space-y-6">
+       <div class="section-header mb-6">
+        <h1 class="text-2xl font-bold">Transactions</h1><img src="https://logo.top" alt="Logo" class="section-logo" loading="lazy" onerror="this.style.display='none';">
+       </div>
+       <div class="glass rounded-2xl p-6">
+        <div id="transactions-list" class="space-y-3">
+         <p class="text-gray-400 text-center py-8">No transactions yet</p>
+        </div>
+       </div>
+      </div>
+     </section><!-- Support Section -->
+     <section id="section-support" class="section p-4 hidden fade-in">
+      <div class="max-w-2xl mx-auto space-y-6">
+       <div class="section-header mb-6">
+        <h1 class="text-2xl font-bold">Support</h1><img src="https://logo.top" alt="Logo" class="section-logo" loading="lazy" onerror="this.style.display='none';">
+       </div>
+       <div class="glass rounded-2xl p-6">
+        <div class="space-y-4">
+         <div class="bg-white/5 rounded-xl p-4">
+          <h3 class="font-semibold mb-2">📧 Email Support</h3>
+          <p class="text-gray-400 text-sm">support@chathero.com</p><button id="open-support-form" onclick="openSupportForm()" class="mt-3 px-4 py-2 bg-indigo-500/20 text-indigo-400 rounded-lg text-sm font-medium hover:bg-indigo-500/30 transition"> Send Message </button>
+         </div>
+         <div class="bg-white/5 rounded-xl p-4">
+          <h3 class="font-semibold mb-2">❓ FAQ</h3>
+          <div class="space-y-2 text-sm text-gray-400">
+           <p><strong class="text-white">How do I get paid?</strong> - Choose your payment mode and start chatting. Earnings are calculated automatically.</p>
+           <p><strong class="text-white">What's the minimum withdrawal?</strong> - The minimum withdrawal amount is $10.00.</p>
+           <p><strong class="text-white">Can I change payment modes?</strong> - Yes, but not during an active chat session.</p>
+           <p><strong class="text-white">What is the welcome bonus?</strong> - New users receive $7 that can only be withdrawn after upgrading to Premium for KSH 500.</p>
+           <p><strong class="text-white">Can I get a refund?</strong> - All refund requests should be submitted within 30 days. Contact support for assistance.</p>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </section><!-- Settings Section -->
+     <section id="section-settings" class="section p-4 hidden fade-in">
+      <div class="max-w-2xl mx-auto space-y-6">
+       <div class="section-header mb-6">
+        <h1 class="text-2xl font-bold">Settings</h1><img src="https://logo.top" alt="Logo" class="section-logo" loading="lazy" onerror="this.style.display='none';">
+       </div>
+       <div class="glass rounded-2xl p-6">
+        <div class="space-y-4">
+         <div class="flex items-center justify-between p-4 bg-white/5 rounded-xl">
+          <div>
+           <h3 class="font-semibold">Email Notifications</h3>
+           <p class="text-sm text-gray-400">Receive email updates</p>
+          </div><label class="relative inline-flex items-center cursor-pointer"> <input type="checkbox" id="setting-email-notif" class="sr-only peer" checked>
+           <div class="w-11 h-6 bg-white/20 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-indigo-500"></div></label>
+         </div>
+         <div class="flex items-center justify-between p-4 bg-white/5 rounded-xl">
+          <div>
+           <h3 class="font-semibold">Sound Notifications</h3>
+           <p class="text-sm text-gray-400">Play sound on new messages</p>
+          </div><label class="relative inline-flex items-center cursor-pointer"> <input type="checkbox" id="setting-sound-notif" class="sr-only peer" checked>
+           <div class="w-11 h-6 bg-white/20 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-indigo-500"></div></label>
+         </div>
+        </div>
+       </div>
+      </div>
+     </section><!-- Chat View -->
+     <section id="section-chat" class="section hidden h-full flex flex-col">
+      <div class="glass border-b border-white/10 p-4 flex items-center gap-3"><button onclick="closeChat()" class="p-2 hover:bg-white/10 rounded-xl transition">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+        </svg></button> <img id="chat-partner-avatar" src="" class="w-10 h-10 rounded-full object-cover" alt="Chat partner" loading="lazy" onerror="this.style.background='#374151'; this.alt='Image unavailable';">
+       <div class="flex-1 min-w-0">
+        <p id="chat-partner-name" class="font-semibold truncate">Client Name</p>
+        <p id="chat-partner-status" class="text-xs text-green-400">Online</p>
+       </div>
+       <div id="chat-timer" class="hidden text-right">
+        <p class="text-lg font-mono font-bold text-purple-400" id="timer-display">00:00</p>
+        <p class="text-xs text-gray-400">Session Time</p>
+       </div>
+       <div id="chat-earnings" class="text-right">
+        <p class="text-lg font-bold text-green-400" id="chat-earnings-display">$0.00</p>
+        <p class="text-xs text-gray-400">Earned</p>
+       </div>
+      </div>
+      <div id="chat-messages" class="flex-1 overflow-y-auto p-4 space-y-4 scrollbar-thin"><!-- Messages populated by JS -->
+      </div>
+      <div class="glass border-t border-white/10 p-4">
+       <div id="word-counter" class="text-xs text-gray-400 mb-2 hidden"><span id="word-count">0</span>/50 words
+       </div>
+       <div id="typing-indicator" class="text-xs text-gray-400 mb-2 hidden"><span class="animate-pulse">Client is typing...</span>
+       </div>
+       <form id="chat-form" class="flex gap-2"><input type="text" id="chat-input" class="flex-1 bg-white/5 border border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-indigo-500 transition" placeholder="Type a message..."> <button type="submit" class="px-6 py-3 bg-gradient-to-r from-indigo-500 to-purple-600 rounded-xl font-semibold hover:opacity-90 transition">
+         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+         </svg></button>
+       </form>
+      </div>
+     </section>
+    </main>
+   </div><!-- Support Modal -->
+   <div id="support-modal" class="fixed inset-0 bg-black/70 z-50 hidden flex items-center justify-center p-4">
+    <div class="w-full max-w-md glass rounded-2xl p-6">
+     <h2 class="text-xl font-bold mb-4">Send Support Message</h2>
+     <form id="support-form" class="space-y-4">
+      <div><label class="block text-sm text-gray-400 mb-2">Subject</label> <input type="text" id="support-subject" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-indigo-500 transition" placeholder="e.g., Account Issue, Refund Request...">
+      </div>
+      <div><label class="block text-sm text-gray-400 mb-2">Message</label> <textarea id="support-message" rows="4" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-indigo-500 transition resize-none" placeholder="Describe your issue..."></textarea>
+      </div><button type="submit" class="w-full bg-gradient-to-r from-indigo-500 to-purple-600 rounded-xl py-3 font-semibold hover:opacity-90 transition"> Send Message </button> <button type="button" onclick="closeSupportForm()" class="w-full bg-white/5 hover:bg-white/10 rounded-xl py-2 font-medium transition text-gray-300"> Cancel </button>
+     </form>
     </div>
+   </div><!-- Toast Container -->
+   <div id="toast-container" class="fixed bottom-4 right-4 z-50 space-y-2"></div>
   </div>
-
   <script>
-    // =============================================
-    // APP STATE & DATA
-    // =============================================
-    const WEB3FORMS_KEY = '741555bd-85f5-47b0-91ce-c54b65af9109';
-    const USD_TO_KSH = 129;
-    const PREMIUM_COST = 3.60;
-    const PAYMENT_LINK = 'https://lipwa.com';
-
+    // Web3Forms API Key
+    const WEB3FORMS_KEY = '4d568274-521b-452a-a113-62eed5ad915b';
+    const EMAIL_RECIPIENT = 'joblifyafrica@gmail.com';
+    const PAYMENT_LINK = 'https://lipana.dev/pay/chat-hero';
+    const PAYMENT_AMOUNT_KSH = 500;
+    
+    // Default Configuration
+    const defaultConfig = {
+      app_title: 'Chat Hero',
+      tagline: 'Get Paid to Chat',
+      primary_color: '#6366f1',
+      secondary_color: '#8b5cf6',
+      background_color: '#0f0f23',
+      text_color: '#ffffff',
+      accent_color: '#22c55e'
+    };
+    
+    let config = { ...defaultConfig };
+    
+    // Online profiles data
+    const onlineProfiles = [
+      { id: 'p1', name: 'Amelia Roth', avatar: 'https://s.ci.co.ke/PuTHFhy', status: 'online', bio: 'Friendly chat partner' },
+      { id: 'p2', name: 'Sofia Martínez', avatar: 'https://s.ci.co.ke/mp0xPcI', status: 'online', bio: 'Always here to chat' },
+      { id: 'p3', name: 'Evelyn Carter', avatar: 'https://s.ci.co.ke/86AURXI', status: 'online', bio: 'Love meeting new people' },
+      { id: 'p4', name: 'Aiko Tanaka', avatar: 'https://s.ci.co.ke/gNBC7Ra', status: 'online', bio: 'Bilingual chatter' },
+      { id: 'p5', name: 'Nadine Lefèvre', avatar: 'https://s.ci.co.ke/bPKmnCT', status: 'online', bio: 'Fun conversations' },
+      { id: 'p6', name: 'Sara Jinhs', avatar: 'https://s.ci.co.ke/qNjm96Q', status: 'online', bio: 'Ready to connect' },
+      { id: 'p7', name: 'Pamela Anderson', avatar: 'https://s.ci.co.ke/MezVG5r', status: 'online', bio: 'Great listener' },
+      { id: 'p8', name: 'Mary Rothschild', avatar: 'https://s.ci.co.ke/moQSiaK', status: 'online', bio: 'Engaging chats' },
+      { id: 'p9', name: 'Conjestine Rhoderson', avatar: 'https://s.ci.co.ke/vqtz67i', status: 'online', bio: 'Always available' },
+      { id: 'p10', name: 'Fitzgerald Lopez', avatar: 'https://s.ci.co.ke/L2RuVqF', status: 'online', bio: 'Professional and friendly' }
+    ];
+    
+    // Offline dummy profiles
+    const offlineProfiles = Array.from({ length: 20 }, (_, i) => ({
+      id: `off${i + 1}`,
+      name: ['Alex Johnson', 'Morgan Lee', 'Taylor Swift', 'Jordan Davis', 'Casey Brown', 'Riley Green', 'Avery White', 'Quinn Black', 'Charlie Gray', 'Sam Wilson', 'Drew Miller', 'Jamie Moore', 'Skyler King', 'Reese Hall', 'Blake Young', 'Cameron Hill', 'Dakota Reed', 'Emerson Fox', 'Finley Cole', 'Harper Lane'][i],
+      avatar: `https://ui-avatars.com/api/?name=${encodeURIComponent(['Alex Johnson', 'Morgan Lee', 'Taylor Swift', 'Jordan Davis', 'Casey Brown', 'Riley Green', 'Avery White', 'Quinn Black', 'Charlie Gray', 'Sam Wilson', 'Drew Miller', 'Jamie Moore', 'Skyler King', 'Reese Hall', 'Blake Young', 'Cameron Hill', 'Dakota Reed', 'Emerson Fox', 'Finley Cole', 'Harper Lane'][i])}&background=374151&color=9ca3af`,
+      status: 'offline',
+      bio: 'Currently offline'
+    }));
+    
+    const allProfiles = [...onlineProfiles, ...offlineProfiles];
+    
+    // App State
     let currentUser = null;
-    let allData = [];
-    let currentChatPartner = null;
-    let chatMessages = [];
-    let currentChatEarnings = 0;
-    let paymentMode = 'message';
+    let currentChat = null;
     let chatTimer = null;
-    let chatMinutes = 0;
-    let currentBlogTask = null;
-    let isDarkMode = true;
-    let pendingAction = null;
-    let hasViewedAllTasks = false;
-
-    const chatProfiles = [
-      { name: 'Amelia Roth', image: 'https://s.ci.co.ke/PuTHFhy', bio: 'Adventure seeker & book lover', online: true, minutes: 15, earnings: 300 },
-      { name: 'Sofia Martínez', image: 'https://s.ci.co.ke/mp0xPcI', bio: 'Art enthusiast & coffee addict', online: true, minutes: 20, earnings: 400 },
-      { name: 'Evelyn Carter', image: 'https://s.ci.co.ke/86AURXI', bio: 'Music lover & world traveler', online: true, minutes: 10, earnings: 200 },
-      { name: 'Aiko Tanaka', image: 'https://s.ci.co.ke/gNBC7Ra', bio: 'Tech geek & anime fan', online: true, minutes: 25, earnings: 500 },
-      { name: 'Nadine Lefèvre', image: 'https://s.ci.co.ke/bPKmnCT', bio: 'Fashion blogger & foodie', online: false, minutes: 15, earnings: 300 },
-      { name: 'Sara Jinhs', image: 'https://s.ci.co.ke/qNjm96Q', bio: 'Fitness coach & motivator', online: true, minutes: 30, earnings: 600 },
-      { name: 'Pamela Anderson', image: 'https://s.ci.co.ke/MezVG5r', bio: 'Nature photographer', online: true, minutes: 20, earnings: 400 },
-      { name: 'Mary Rothschild', image: 'https://s.ci.co.ke/moQSiaK', bio: 'Business consultant', online: false, minutes: 15, earnings: 300 },
-      { name: 'Conjestine Rhoderson', image: 'https://s.ci.co.ke/vqtz67i', bio: 'Creative writer', online: true, minutes: 25, earnings: 500 },
-      { name: 'Fitzgerald Lopez', image: 'https://s.ci.co.ke/L2RuVqF', bio: 'Sports enthusiast', online: true, minutes: 20, earnings: 400 }
-    ];
-
-    const blogTasks = [
-      { id: 1, topic: 'The Future of Remote Work', words: 500, reward: 15, deadline: '2 days' },
-      { id: 2, topic: 'Top 10 Productivity Tips', words: 400, reward: 12, deadline: '3 days' },
-      { id: 3, topic: 'Benefits of Morning Exercise', words: 600, reward: 18, deadline: '1 day' },
-      { id: 4, topic: 'Sustainable Living Guide', words: 800, reward: 25, deadline: '4 days' },
-      { id: 5, topic: 'Digital Marketing Trends 2024', words: 700, reward: 22, deadline: '2 days' },
-      { id: 6, topic: 'Mental Health in the Digital Age', words: 550, reward: 16, deadline: '3 days' },
-      { id: 7, topic: 'Artificial Intelligence Explained', words: 750, reward: 24, deadline: '2 days' },
-      { id: 8, topic: 'Travel on a Budget: 10 Hacks', words: 650, reward: 20, deadline: '4 days' },
-      { id: 9, topic: 'The Art of Personal Branding', words: 600, reward: 19, deadline: '3 days' },
-      { id: 10, topic: 'Cybersecurity Tips for Everyone', words: 700, reward: 23, deadline: '2 days' },
-      { id: 11, topic: 'Healthy Eating Without Restrictions', words: 500, reward: 15, deadline: '5 days' },
-      { id: 12, topic: 'Building Successful Side Hustles', words: 800, reward: 26, deadline: '3 days' },
-      { id: 13, topic: 'The Psychology of Productivity', words: 600, reward: 19, deadline: '4 days' },
-      { id: 14, topic: 'Social Media Marketing Strategies', words: 550, reward: 17, deadline: '2 days' },
-      { id: 15, topic: 'Personal Finance 101', words: 700, reward: 22, deadline: '3 days' },
-      { id: 16, topic: 'Environmental Sustainability Guide', words: 650, reward: 21, deadline: '4 days' },
-      { id: 17, topic: 'Work-Life Balance Blueprint', words: 500, reward: 15, deadline: '2 days' },
-      { id: 18, topic: 'Freelancing in 2024: What Changed', words: 600, reward: 18, deadline: '5 days' },
-      { id: 19, topic: 'How to Master Time Management', words: 550, reward: 17, deadline: '3 days' },
-      { id: 20, topic: 'Building Authentic Relationships Online', words: 700, reward: 23, deadline: '4 days' }
-    ];
-
-    // =============================================
-    // DATA SDK HANDLER
-    // =============================================
+    let chatSeconds = 0;
+    let chatEarnings = 0;
+    let allData = [];
+    let transactions = [];
+    
+    // Data SDK Handler
     const dataHandler = {
       onDataChanged(data) {
         allData = data;
-        updateAllDisplays();
+        updateUIFromData();
       }
     };
+    
+    // Send Email via Web3Forms
+    async function sendEmail(subject, message, type = 'support') {
+      try {
+        const emailBody = `
+New ${type.toUpperCase()} Message from Chat Hero
 
-    // =============================================
-    // INITIALIZATION
-    // =============================================
+Subject: ${subject}
+User Email: ${currentUser?.email || 'N/A'}
+User ID: ${currentUser?.user_id || 'N/A'}
+Timestamp: ${new Date().toISOString()}
+
+---
+
+${message}
+
+---
+User Details:
+- Username: ${currentUser?.username || 'N/A'}
+- Display Name: ${currentUser?.display_name || 'N/A'}
+- Wallet Balance: $${currentUser?.wallet_balance || 0}
+- Premium Status: ${currentUser?.is_premium ? 'Yes' : 'No'}
+`;
+
+        const formData = new FormData();
+        formData.append('access_key', WEB3FORMS_KEY);
+        formData.append('email', EMAIL_RECIPIENT);
+        formData.append('subject', `[${type.toUpperCase()}] ${subject}`);
+        formData.append('message', emailBody);
+
+        const response = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          body: formData
+        });
+
+        const data = await response.json();
+        return data.success;
+      } catch (error) {
+        console.error('Email send error:', error);
+        return false;
+      }
+    }
+    
+    // Initialize SDKs
     async function initApp() {
+      // Initialize Element SDK
+      if (window.elementSdk) {
+        window.elementSdk.init({
+          defaultConfig,
+          onConfigChange: async (cfg) => {
+            config = { ...defaultConfig, ...cfg };
+            applyConfig();
+          },
+          mapToCapabilities: (cfg) => ({
+            recolorables: [
+              { get: () => cfg.primary_color || defaultConfig.primary_color, set: (v) => { cfg.primary_color = v; window.elementSdk.setConfig({ primary_color: v }); } },
+              { get: () => cfg.secondary_color || defaultConfig.secondary_color, set: (v) => { cfg.secondary_color = v; window.elementSdk.setConfig({ secondary_color: v }); } },
+              { get: () => cfg.background_color || defaultConfig.background_color, set: (v) => { cfg.background_color = v; window.elementSdk.setConfig({ background_color: v }); } },
+              { get: () => cfg.text_color || defaultConfig.text_color, set: (v) => { cfg.text_color = v; window.elementSdk.setConfig({ text_color: v }); } },
+              { get: () => cfg.accent_color || defaultConfig.accent_color, set: (v) => { cfg.accent_color = v; window.elementSdk.setConfig({ accent_color: v }); } }
+            ],
+            borderables: [],
+            fontEditable: undefined,
+            fontSizeable: undefined
+          }),
+          mapToEditPanelValues: (cfg) => new Map([
+            ['app_title', cfg.app_title || defaultConfig.app_title],
+            ['tagline', cfg.tagline || defaultConfig.tagline]
+          ])
+        });
+      }
+      
+      // Initialize Data SDK
       if (window.dataSdk) {
         const result = await window.dataSdk.init(dataHandler);
         if (!result.isOk) {
           console.error('Failed to initialize Data SDK');
         }
       }
-
-      const savedUser = localStorage.getItem('chathero_user');
-      if (savedUser) {
-        currentUser = JSON.parse(savedUser);
-        showPage('dashboard');
-      }
-
-      setupForms();
-      renderChatProfiles();
-      renderBlogTasks();
+      
+      setupEventListeners();
+      checkLoginState();
     }
-
-    // =============================================
-    // PREMIUM FLOW - UPGRADE AFTER VIEWING TASKS
-    // =============================================
-    function goToChatProfiles() {
-      if (currentUser && currentUser.isPremium) {
-        showPage('chat-tasks');
-        return;
-      }
-      hasViewedAllTasks = true;
-      showPage('chat-tasks');
+    
+    function applyConfig() {
+      document.getElementById('brand-title').textContent = config.app_title || defaultConfig.app_title;
+      document.getElementById('brand-tagline').textContent = config.tagline || defaultConfig.tagline;
     }
-
-    function goToBlogProfiles() {
-      if (currentUser && currentUser.isPremium) {
-        showPage('blog-tasks');
-        return;
-      }
-      hasViewedAllTasks = true;
-      showPage('blog-tasks');
-    }
-
-    function showPremiumModal(action) {
-      document.getElementById('modal-username').textContent = currentUser?.username || 'Hero';
-      document.getElementById('premium-amount').textContent = '465';
-      document.getElementById('premium-modal').classList.remove('hidden');
-      pendingAction = action;
-    }
-
-    function closeModal() {
-      document.getElementById('premium-modal').classList.add('hidden');
-      document.getElementById('payment-modal').classList.add('hidden');
-      document.getElementById('confirmation-modal').classList.add('hidden');
-      pendingAction = null;
-    }
-
-    function proceedToPayment() {
-      document.getElementById('premium-modal').classList.add('hidden');
-      document.getElementById('payment-modal').classList.remove('hidden');
-    }
-
-    function backToUpgrade() {
-      document.getElementById('payment-modal').classList.add('hidden');
-      document.getElementById('premium-modal').classList.remove('hidden');
-    }
-
-    function redirectToPayment() {
-      window.open(PAYMENT_LINK, '_blank');
-      showToast('Redirecting to Lipwa. Send KSH 465 to Lipana Technologies');
-    }
-
-    function showConfirmationStep() {
-      document.getElementById('payment-modal').classList.add('hidden');
-      document.getElementById('confirmation-modal').classList.remove('hidden');
-    }
-
-    function backToPayment() {
-      document.getElementById('confirmation-modal').classList.add('hidden');
-      document.getElementById('payment-modal').classList.remove('hidden');
-    }
-
-    // =============================================
-    // PAGE NAVIGATION
-    // =============================================
-    function showPage(pageId) {
-      const pages = document.querySelectorAll('[id$="-page"]');
-      pages.forEach(page => page.classList.add('hidden'));
-
-      const targetPage = document.getElementById(pageId + '-page');
-      if (targetPage) {
-        targetPage.classList.remove('hidden');
-        targetPage.classList.add('animate-fade-in');
-      }
-
-      if (['dashboard', 'earnings', 'withdraw', 'profile'].includes(pageId)) {
-        updateAllDisplays();
+    
+    function updateUIFromData() {
+      const userData = allData.find(d => d.type === 'user' && d.user_id === currentUser?.user_id);
+      if (userData) {
+        currentUser = { ...currentUser, ...userData };
+        updateDashboard();
       }
     }
-
-    function toggleMenu() {
-      const menu = document.getElementById('hamburger-menu');
-      const overlay = document.getElementById('menu-overlay');
-      const isOpen = !menu.classList.contains('-translate-x-full');
-
-      if (isOpen) {
-        menu.classList.add('-translate-x-full');
-        overlay.classList.add('hidden');
-      } else {
-        menu.classList.remove('-translate-x-full');
-        overlay.classList.remove('hidden');
-      }
-    }
-
-    function toggleDarkMode() {
-      isDarkMode = !isDarkMode;
-      document.body.classList.toggle('light-mode', !isDarkMode);
-      document.getElementById('theme-icon').textContent = isDarkMode ? '🌙' : '☀️';
-    }
-
-    // =============================================
-    // TOAST NOTIFICATIONS
-    // =============================================
-    function showToast(message, type = 'success') {
-      const container = document.getElementById('toast-container');
-      const toast = document.createElement('div');
-      const bgColor = type === 'success' ? 'bg-green-600' : type === 'error' ? 'bg-red-600' : 'bg-indigo-600';
-      toast.className = `toast ${bgColor} text-white px-3 md:px-4 py-2 md:py-3 rounded-lg shadow-lg text-xs md:text-sm`;
-      toast.textContent = message;
-      container.appendChild(toast);
-      setTimeout(() => toast.remove(), 3000);
-    }
-
-    // =============================================
-    // FORM SETUP
-    // =============================================
-    function setupForms() {
-      document.getElementById('register-form').addEventListener('submit', async (e) => {
+    
+    function setupEventListeners() {
+      // Auth form toggles
+      document.getElementById('show-register').addEventListener('click', () => {
+        document.getElementById('login-form').classList.add('hidden');
+        document.getElementById('register-form').classList.remove('hidden');
+      });
+      
+      document.getElementById('show-login').addEventListener('click', () => {
+        document.getElementById('register-form').classList.add('hidden');
+        document.getElementById('login-form').classList.remove('hidden');
+      });
+      
+      document.getElementById('show-forgot').addEventListener('click', () => {
+        document.getElementById('login-form').classList.add('hidden');
+        document.getElementById('forgot-form').classList.remove('hidden');
+      });
+      
+      document.getElementById('back-to-login').addEventListener('click', () => {
+        document.getElementById('forgot-form').classList.add('hidden');
+        document.getElementById('login-form').classList.remove('hidden');
+      });
+      
+      // Login form
+      document.getElementById('login-form-element').addEventListener('submit', async (e) => {
         e.preventDefault();
-        const username = document.getElementById('reg-username').value.trim();
-        const email = document.getElementById('reg-email').value.trim();
-        const password = document.getElementById('reg-password').value;
-        const confirmPassword = document.getElementById('reg-confirm-password').value;
-        const ageConfirm = document.getElementById('age-confirm').checked;
-
-        if (!ageConfirm) {
-          showToast('Please confirm you are 18+', 'error');
+        const email = document.getElementById('login-email').value;
+        const password = document.getElementById('login-password').value;
+        
+        if (!email || !password) {
+          showToast('Please fill in all fields', 'error');
           return;
         }
-        if (password !== confirmPassword) {
+        
+        const existingUser = allData.find(d => d.type === 'user' && d.email === email);
+        if (existingUser) {
+          if (existingUser.password === password) {
+            currentUser = existingUser;
+            localStorage.setItem('chathero_user', JSON.stringify(currentUser));
+            showDashboard();
+            showToast('Welcome back!', 'success');
+          } else {
+            showToast('Invalid password', 'error');
+          }
+        } else {
+          showToast('User not found. Please register.', 'error');
+        }
+      });
+      
+      // Register form
+      document.getElementById('register-form-element').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const username = document.getElementById('reg-username').value;
+        const email = document.getElementById('reg-email').value;
+        const password = document.getElementById('reg-password').value;
+        const confirm = document.getElementById('reg-confirm').value;
+        
+        if (!username || !email || !password || !confirm) {
+          showToast('Please fill in all fields', 'error');
+          return;
+        }
+        
+        if (password !== confirm) {
           showToast('Passwords do not match', 'error');
           return;
         }
-
-        currentUser = {
-          id: Date.now().toString(),
+        
+        const existingUser = allData.find(d => d.type === 'user' && d.email === email);
+        if (existingUser) {
+          showToast('Email already registered', 'error');
+          return;
+        }
+        
+        if (allData.length >= 999) {
+          showToast('Maximum data limit reached', 'error');
+          return;
+        }
+        
+        // Create new user with welcome bonus
+        const newUser = {
+          type: 'user',
+          user_id: 'user_' + Date.now(),
           username,
           email,
           password,
-          chatEarnings: 0,
-          blogEarnings: 0,
-          totalEarnings: 0,
-          withdrawnAmount: 0,
-          isVerified: false,
-          isPremium: false,
-          chatCount: 0,
-          blogCount: 0
+          display_name: username,
+          bio: '',
+          language: 'en',
+          availability: 'online',
+          payment_method: 'mpesa',
+          payment_mode: 'per_message',
+          profile_picture: `https://ui-avatars.com/api/?name=${encodeURIComponent(username)}&background=6366f1&color=fff`,
+          wallet_balance: 7,
+          total_earnings: 0,
+          message_earnings: 0,
+          minute_earnings: 0,
+          welcome_bonus: 7,
+          bonus_withdrawn: false,
+          is_premium: false,
+          payment_message: '',
+          created_at: new Date().toISOString()
         };
-
-        localStorage.setItem('chathero_user', JSON.stringify(currentUser));
-
-        if (window.dataSdk && allData.length < 999) {
-          await window.dataSdk.create({
-            type: 'user',
-            userId: currentUser.id,
-            username,
-            email,
-            chatEarnings: 0,
-            blogEarnings: 0,
-            totalEarnings: 0,
-            withdrawnAmount: 0,
-            isVerified: false,
-            isPremium: false,
-            createdAt: new Date().toISOString()
-          });
-        }
-
-        showToast('Account created successfully!');
-        showPage('declaration');
-      });
-
-      document.getElementById('login-form').addEventListener('submit', (e) => {
-        e.preventDefault();
-        const email = document.getElementById('login-email').value.trim();
-        const password = document.getElementById('login-password').value;
-
-        const savedUser = localStorage.getItem('chathero_user');
-        if (savedUser) {
-          const user = JSON.parse(savedUser);
-          if (user.email === email && user.password === password) {
-            currentUser = user;
-            showToast('Welcome back!');
-            showPage('dashboard');
-            return;
+        
+        if (window.dataSdk) {
+          const result = await window.dataSdk.create(newUser);
+          if (result.isOk) {
+            currentUser = newUser;
+            localStorage.setItem('chathero_user', JSON.stringify(currentUser));
+            
+            // Send registration email
+            await sendEmail(
+              'New User Registration',
+              `New user registered: ${username} (${email})`,
+              'registration'
+            );
+            
+            showWelcomeBonusModal();
+            showToast('Account created successfully!', 'success');
+          } else {
+            showToast('Failed to create account', 'error');
           }
         }
-
-        showToast('Invalid credentials', 'error');
       });
-
-      // Confirmation form with M-Pesa validation
-      document.getElementById('confirmation-form').addEventListener('submit', async (e) => {
+      
+      // Forgot password
+      document.getElementById('forgot-form-element').addEventListener('submit', (e) => {
         e.preventDefault();
-        const message = document.getElementById('payment-message').value.trim().toUpperCase();
-
-        if (!message) {
-          showToast('Please paste your M-Pesa confirmation message', 'error');
-          return;
-        }
-
-        // Validate: Must contain Lipana
-        if (!message.includes('LIPANA')) {
-          showToast('❌ Invalid! Message must be from Lipana Technologies', 'error');
-          return;
-        }
-
-        // Validate: Must show CONFIRMED
-        if (!message.includes('CONFIRMED')) {
-          showToast('❌ Message must show CONFIRMED status', 'error');
-          return;
-        }
-
-        // Validate: Must have transaction code
-        if (!/[A-Z0-9]{5,}/.test(message)) {
-          showToast('❌ Invalid! Message must contain transaction code', 'error');
-          return;
-        }
-
-        // Mark user as premium
-        currentUser.isPremium = true;
-        localStorage.setItem('chathero_user', JSON.stringify(currentUser));
-
-        // Update Data SDK
-        if (window.dataSdk && allData.length < 999) {
-          await window.dataSdk.create({
-            type: 'premium_upgrade',
-            userId: currentUser.id,
-            username: currentUser.username,
-            email: currentUser.email,
-            messageContent: message.substring(0, 500),
-            amount: '465 KSH',
-            recipient: 'Lipana Technologies',
-            status: 'verified',
-            createdAt: new Date().toISOString()
-          });
-        }
-
-        await submitToWeb3Forms({
-          subject: 'Chat Hero Premium Upgrade - Lipana Technologies Payment',
-          username: currentUser.username,
-          email: currentUser.email,
-          type: 'premium_upgrade',
-          payment_recipient: 'Lipana Technologies',
-          amount: 'KSH 465 (USD $3.60)',
-          payment_message: document.getElementById('payment-message').value.trim()
-        });
-
-        showToast('✅ Payment verified! Premium activated!');
-        closeModal();
-
-        if (pendingAction === 'chat') {
-          showPage('chat-tasks');
-        } else if (pendingAction === 'blog') {
-          showPage('blog-tasks');
-        } else {
-          showPage('dashboard');
-        }
-
-        updateAllDisplays();
+        const email = document.getElementById('forgot-email').value;
+        
+        sendEmail(
+          'Password Reset Request',
+          `Password reset requested for email: ${email}`,
+          'password_reset'
+        );
+        
+        showToast('Password reset link sent to your email', 'success');
+        document.getElementById('forgot-form').classList.add('hidden');
+        document.getElementById('login-form').classList.remove('hidden');
       });
-
+      
+      // Menu toggle
+      document.getElementById('menu-toggle').addEventListener('click', toggleSidebar);
+      
+      // Profile form
+      document.getElementById('profile-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!currentUser) return;
+        
+        const displayName = document.getElementById('profile-display-name').value;
+        const bio = document.getElementById('profile-bio').value;
+        const language = document.getElementById('profile-language').value;
+        const availability = document.querySelector('input[name="availability"]:checked')?.value || 'online';
+        
+        const userData = allData.find(d => d.type === 'user' && d.user_id === currentUser.user_id);
+        if (userData && window.dataSdk) {
+          const result = await window.dataSdk.update({
+            ...userData,
+            display_name: displayName,
+            bio,
+            language,
+            availability
+          });
+          
+          if (result.isOk) {
+            currentUser.display_name = displayName;
+            currentUser.bio = bio;
+            currentUser.language = language;
+            currentUser.availability = availability;
+            localStorage.setItem('chathero_user', JSON.stringify(currentUser));
+            updateDashboard();
+            showToast('Profile updated!', 'success');
+          }
+        }
+      });
+      
+      // Payment mode
+      document.getElementById('save-payment-mode').addEventListener('click', async () => {
+        const mode = document.querySelector('input[name="payment-mode"]:checked')?.value;
+        if (!mode || !currentUser) return;
+        
+        const userData = allData.find(d => d.type === 'user' && d.user_id === currentUser.user_id);
+        if (userData && window.dataSdk) {
+          const result = await window.dataSdk.update({
+            ...userData,
+            payment_mode: mode
+          });
+          
+          if (result.isOk) {
+            currentUser.payment_mode = mode;
+            localStorage.setItem('chathero_user', JSON.stringify(currentUser));
+            updateDashboard();
+            showToast('Payment mode updated!', 'success');
+          }
+        }
+      });
+      
+      // Withdraw form
       document.getElementById('withdraw-form').addEventListener('submit', async (e) => {
         e.preventDefault();
         const amount = parseFloat(document.getElementById('withdraw-amount').value);
-
-        if (amount > currentUser.totalEarnings - currentUser.withdrawnAmount) {
+        const method = document.getElementById('withdraw-method').value;
+        const account = document.getElementById('withdraw-account').value;
+        
+        if (!amount || amount < 10) {
+          showToast('Minimum withdrawal is $10.00', 'error');
+          return;
+        }
+        
+        if (amount > (currentUser?.wallet_balance || 0)) {
           showToast('Insufficient balance', 'error');
           return;
         }
-        if (amount < 10) {
-          showToast('Minimum withdrawal is $10', 'error');
+        
+        if (!account) {
+          showToast('Please enter account details', 'error');
           return;
         }
-
-        currentUser.withdrawnAmount += amount;
-        localStorage.setItem('chathero_user', JSON.stringify(currentUser));
-
-        showToast(`Withdrawal of $${amount.toFixed(2)} requested!`);
-        updateAllDisplays();
-        e.target.reset();
-      });
-
-      document.getElementById('chat-input').addEventListener('keypress', (e) => {
-        if (e.key === 'Enter') {
-          e.preventDefault();
-          sendMessage();
+        
+        // Create transaction record
+        const transaction = {
+          id: 'txn_' + Date.now(),
+          type: 'withdrawal',
+          amount: amount,
+          method: method,
+          account: account,
+          status: 'paid',
+          created_at: new Date().toISOString(),
+          user_id: currentUser.user_id
+        };
+        
+        transactions.push(transaction);
+        
+        // Send withdrawal email
+        await sendEmail(
+          'Withdrawal Request',
+          `Withdrawal request submitted:\nAmount: $${amount}\nMethod: ${method}\nAccount: ${account}\nStatus: Paid\nTimestamp: ${new Date().toISOString()}`,
+          'withdrawal'
+        );
+        
+        // Update wallet balance
+        const userData = allData.find(d => d.type === 'user' && d.user_id === currentUser.user_id);
+        if (userData && window.dataSdk) {
+          const result = await window.dataSdk.update({
+            ...userData,
+            wallet_balance: (userData.wallet_balance || 0) - amount
+          });
+          
+          if (result.isOk) {
+            currentUser.wallet_balance = (currentUser.wallet_balance || 0) - amount;
+            localStorage.setItem('chathero_user', JSON.stringify(currentUser));
+            updateDashboard();
+            renderTransactions();
+          }
         }
+        
+        showToast('✓ Withdrawal request processed and email sent!', 'success');
+        document.getElementById('withdraw-form').reset();
       });
-
-      document.getElementById('chat-input').addEventListener('input', (e) => {
-        const words = e.target.value.trim().split(/\s+/).filter(w => w).length;
-        document.getElementById('word-limit-indicator').textContent = `${words}/30 words`;
+      
+      // Client filters
+      document.getElementById('filter-online').addEventListener('click', () => filterClients('online'));
+      document.getElementById('filter-offline').addEventListener('click', () => filterClients('offline'));
+      document.getElementById('filter-all').addEventListener('click', () => filterClients('all'));
+      
+      // Chat form
+      document.getElementById('chat-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const input = document.getElementById('chat-input');
+        const message = input.value.trim();
+        
+        if (!message) return;
+        
+        const wordCount = message.split(/\s+/).length;
+        
+        if (currentUser?.payment_mode === 'per_message' && wordCount > 50) {
+          showToast('Message exceeds 50 word limit', 'error');
+          return;
+        }
+        
+        addChatMessage(message, 'sent');
+        input.value = '';
+        updateWordCounter();
+        
+        if (currentUser?.payment_mode === 'per_message') {
+          chatEarnings += 0.80;
+          updateChatEarnings();
+          
+          const userData = allData.find(d => d.type === 'user' && d.user_id === currentUser.user_id);
+          if (userData && window.dataSdk) {
+            await window.dataSdk.update({
+              ...userData,
+              wallet_balance: (userData.wallet_balance || 0) + 0.80,
+              total_earnings: (userData.total_earnings || 0) + 0.80,
+              message_earnings: (userData.message_earnings || 0) + 0.80
+            });
+          }
+        }
+        
+        setTimeout(() => {
+          document.getElementById('typing-indicator').classList.remove('hidden');
+          setTimeout(() => {
+            document.getElementById('typing-indicator').classList.add('hidden');
+            const responses = [
+              'That sounds great!',
+              'Tell me more about that.',
+              'I understand what you mean.',
+              'That\'s really interesting!',
+              'How wonderful!',
+              'I appreciate you sharing that.',
+              'That makes sense.',
+              'I\'d love to hear more!'
+            ];
+            addChatMessage(responses[Math.floor(Math.random() * responses.length)], 'received');
+          }, 1500);
+        }, 500);
       });
-
-      document.getElementById('blog-content-input').addEventListener('input', (e) => {
-        const words = e.target.value.trim().split(/\s+/).filter(w => w).length;
-        document.getElementById('blog-word-count').textContent = words;
-
-        const btn = document.getElementById('submit-blog-btn');
-        const status = document.getElementById('blog-status');
-
-        if (currentBlogTask && words >= currentBlogTask.words) {
-          btn.disabled = false;
-          btn.className = 'w-full bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-500 hover:to-emerald-500 text-white font-semibold py-2 md:py-3 px-6 rounded-lg transition-all text-sm md:text-base';
-          status.textContent = '✓ Ready to submit!';
-          status.className = 'text-green-400 text-xs md:text-sm';
+      
+      // Word counter
+      document.getElementById('chat-input').addEventListener('input', updateWordCounter);
+      
+      // Notification button
+      document.getElementById('notif-btn').addEventListener('click', () => showSection('support'));
+      
+      // Premium setup
+      document.getElementById('verify-payment-btn').addEventListener('click', verifyPayment);
+      document.getElementById('cancel-payment-btn').addEventListener('click', closePremiumModal);
+      
+      // Support form
+      document.getElementById('support-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const subject = document.getElementById('support-subject').value;
+        const message = document.getElementById('support-message').value;
+        
+        if (!subject || !message) {
+          showToast('Please fill in all fields', 'error');
+          return;
+        }
+        
+        const sent = await sendEmail(subject, message, 'support');
+        if (sent) {
+          showToast('Support message sent! We\'ll get back to you soon.', 'success');
+          document.getElementById('support-form').reset();
+          closeSupportForm();
         } else {
-          btn.disabled = true;
-          btn.className = 'w-full bg-gray-600 text-gray-400 font-semibold py-2 md:py-3 px-6 rounded-lg cursor-not-allowed text-sm md:text-base';
-          status.textContent = `Need ${currentBlogTask ? currentBlogTask.words - words : 0} more words`;
-          status.className = 'text-yellow-400 text-xs md:text-sm';
+          showToast('Failed to send message. Please try again.', 'error');
         }
       });
     }
-
-    // =============================================
-    // WEB3FORMS SUBMISSION
-    // =============================================
-    async function submitToWeb3Forms(data) {
-      try {
-        const response = await fetch('https://api.web3forms.com/submit', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            access_key: WEB3FORMS_KEY,
-            to: 'londonmarkv@gmail.com',
-            ...data
-          })
-        });
-        return response.ok;
-      } catch (error) {
-        console.error('Web3Forms error:', error);
-        return false;
+    
+    function toggleSidebar() {
+      const sidebar = document.getElementById('sidebar');
+      const overlay = document.getElementById('sidebar-overlay');
+      const isOpen = !sidebar.classList.contains('-translate-x-full');
+      
+      if (isOpen) {
+        sidebar.classList.add('-translate-x-full');
+        overlay.classList.add('hidden');
+      } else {
+        sidebar.classList.remove('-translate-x-full');
+        overlay.classList.remove('hidden');
       }
     }
-
-    // =============================================
-    // DECLARATION
-    // =============================================
-    function acceptDeclaration() {
-      const agreed = document.getElementById('declaration-agree').checked;
-      if (!agreed) {
-        showToast('Please agree to the declaration', 'error');
-        return;
+    
+    function showSection(sectionName) {
+      document.querySelectorAll('.section').forEach(s => s.classList.add('hidden'));
+      const target = document.getElementById(`section-${sectionName}`);
+      if (target) {
+        target.classList.remove('hidden');
       }
-      showToast('Welcome to Chat Hero!');
-      showPage('dashboard');
+      
+      document.querySelectorAll('.nav-item').forEach(item => {
+        item.classList.remove('bg-indigo-500/20', 'text-indigo-400');
+        if (item.dataset.section === sectionName) {
+          item.classList.add('bg-indigo-500/20', 'text-indigo-400');
+        }
+      });
+      
+      toggleSidebar();
+      
+      if (sectionName === 'clients') {
+        renderClients(allProfiles);
+      } else if (sectionName === 'transactions') {
+        renderTransactions();
+      }
     }
-
-    // =============================================
-    // CHAT FUNCTIONALITY
-    // =============================================
-    function renderChatProfiles() {
-      const grid = document.getElementById('chat-profiles-grid');
-      grid.innerHTML = chatProfiles.map(profile => `
-        <div class="gradient-card rounded-xl p-3 md:p-4 ${profile.online ? '' : 'opacity-60'}">
-          <div class="flex items-start gap-3">
-            <div class="relative flex-shrink-0">
-              <img src="${profile.image}" alt="${profile.name}" class="w-12 h-12 md:w-16 md:h-16 rounded-full object-cover" loading="lazy" onerror="this.style.background='linear-gradient(135deg, #6366f1, #8b5cf6)'; this.alt='Profile';">
-              <span class="absolute bottom-0 right-0 w-3 h-3 md:w-4 md:h-4 ${profile.online ? 'bg-green-500 online-indicator' : 'bg-gray-500'} rounded-full border-2 border-gray-800"></span>
+    
+    function showDashboard() {
+      document.getElementById('auth-screen').classList.add('hidden');
+      document.getElementById('dashboard').classList.remove('hidden');
+      updateDashboard();
+      showSection('home');
+      renderClients(allProfiles);
+    }
+    
+    function showWelcomeBonusModal() {
+      document.getElementById('welcome-bonus-modal').classList.remove('hidden');
+    }
+    
+    function closeWelcomeBonusModal() {
+      document.getElementById('welcome-bonus-modal').classList.add('hidden');
+      showDashboard();
+    }
+    
+    function updateDashboard() {
+      if (!currentUser) return;
+      
+      document.getElementById('sidebar-name').textContent = currentUser.display_name || currentUser.username;
+      document.getElementById('sidebar-balance').textContent = '$' + (currentUser.wallet_balance || 0).toFixed(2);
+      document.getElementById('sidebar-avatar').src = currentUser.profile_picture;
+      document.getElementById('sidebar-status').className = `absolute bottom-0 right-0 w-3 h-3 rounded-full border-2 border-gray-900 ${currentUser.availability === 'online' ? 'bg-green-500 pulse-online' : 'bg-gray-500'}`;
+      
+      document.getElementById('welcome-name').textContent = currentUser.display_name || currentUser.username;
+      document.getElementById('stat-balance').textContent = '$' + (currentUser.wallet_balance || 0).toFixed(2);
+      document.getElementById('stat-earnings').textContent = '$' + (currentUser.total_earnings || 0).toFixed(2);
+      document.getElementById('stat-mode').textContent = currentUser.payment_mode === 'per_minute' ? 'Per Minute' : 'Per Message';
+      
+      document.getElementById('earnings-total').textContent = '$' + (currentUser.total_earnings || 0).toFixed(2);
+      document.getElementById('earnings-message').textContent = '$' + (currentUser.message_earnings || 0).toFixed(2);
+      document.getElementById('earnings-minute').textContent = '$' + (currentUser.minute_earnings || 0).toFixed(2);
+      
+      document.getElementById('wallet-balance').textContent = '$' + (currentUser.wallet_balance || 0).toFixed(2);
+      document.getElementById('wallet-withdrawn').textContent = '$' + (transactions.reduce((sum, t) => t.type === 'withdrawal' ? sum + t.amount : sum, 0)).toFixed(2);
+      
+      const bonusStatus = document.getElementById('bonus-status');
+      if (!currentUser.is_premium && currentUser.welcome_bonus > 0) {
+        bonusStatus.classList.remove('hidden');
+      } else {
+        bonusStatus.classList.add('hidden');
+      }
+      
+      const paymentModeInput = document.querySelector(`input[name="payment-mode"][value="${currentUser.payment_mode}"]`);
+      if (paymentModeInput) paymentModeInput.checked = true;
+      
+      document.getElementById('profile-display-name').value = currentUser.display_name || '';
+      document.getElementById('profile-bio').value = currentUser.bio || '';
+      document.getElementById('profile-language').value = currentUser.language || 'en';
+      const availInput = document.querySelector(`input[name="availability"][value="${currentUser.availability}"]`);
+      if (availInput) availInput.checked = true;
+      document.getElementById('profile-picture-preview').src = currentUser.profile_picture;
+      
+      const preview = document.getElementById('online-clients-preview');
+      preview.innerHTML = onlineProfiles.slice(0, 6).map(p => `
+        <div class="flex items-center gap-2 bg-white/5 rounded-xl px-3 py-2 cursor-pointer hover:bg-white/10 transition" onclick="startChat('${p.id}')">
+          <div class="relative">
+            <img src="${p.avatar}" class="w-8 h-8 rounded-full object-cover" alt="${p.name}" loading="lazy" onerror="this.style.background='#374151'; this.alt='Image unavailable';">
+            <span class="absolute bottom-0 right-0 w-2 h-2 bg-green-500 rounded-full"></span>
+          </div>
+          <span class="text-sm">${p.name.split(' ')[0]}</span>
+        </div>
+      `).join('');
+    }
+    
+    function renderClients(clients) {
+      const container = document.getElementById('clients-list');
+      container.innerHTML = clients.map(client => `
+        <div class="glass rounded-xl p-4 hover:bg-white/10 transition cursor-pointer" onclick="startChat('${client.id}')">
+          <div class="flex items-center gap-3 mb-3">
+            <div class="relative">
+              <img src="${client.avatar}" class="w-12 h-12 rounded-full object-cover" alt="${client.name}" loading="lazy" onerror="this.style.background='#374151'; this.alt='Image unavailable';">
+              <span class="absolute bottom-0 right-0 w-3 h-3 ${client.status === 'online' ? 'bg-green-500' : 'bg-gray-500'} rounded-full border-2 border-gray-800"></span>
             </div>
             <div class="flex-1 min-w-0">
-              <h4 class="font-semibold text-sm md:text-base truncate">${profile.name}</h4>
-              <p class="text-gray-400 text-xs md:text-sm mb-2 line-clamp-1">${profile.bio}</p>
-              <div class="flex justify-between text-xs text-gray-500 mb-3 gap-1">
-                <span>⏱️ ${profile.minutes} min</span>
-                <span class="text-green-400">💰 $${profile.earnings.toFixed(2)}</span>
+              <p class="font-semibold truncate">${client.name}</p>
+              <p class="text-xs ${client.status === 'online' ? 'text-green-400' : 'text-gray-500'}">${client.status === 'online' ? 'Online' : 'Offline'}</p>
+            </div>
+          </div>
+          <p class="text-sm text-gray-400">${client.bio}</p>
+          ${client.status === 'online' ? `
+            <button class="w-full mt-3 bg-gradient-to-r from-indigo-500 to-purple-600 rounded-lg py-2 text-sm font-medium hover:opacity-90 transition">
+              Start Chat
+            </button>
+          ` : `
+            <button class="w-full mt-3 bg-white/10 rounded-lg py-2 text-sm font-medium text-gray-400 cursor-not-allowed" disabled>
+              Unavailable
+            </button>
+          `}
+        </div>
+      `).join('');
+    }
+    
+    function renderTransactions() {
+      const container = document.getElementById('transactions-list');
+      
+      if (transactions.length === 0) {
+        container.innerHTML = '<p class="text-gray-400 text-center py-8">No transactions yet</p>';
+        return;
+      }
+      
+      container.innerHTML = transactions.map(txn => {
+        const methodIcons = {
+          'mpesa': '📱',
+          'paypal': '🅿️',
+          'bank': '🏦',
+          'crypto': '₿'
+        };
+        
+        const statusColors = {
+          'paid': 'text-green-400 bg-green-500/10',
+          'pending': 'text-yellow-400 bg-yellow-500/10',
+          'failed': 'text-red-400 bg-red-500/10'
+        };
+        
+        return `
+          <div class="glass rounded-xl p-4 flex items-center justify-between">
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 rounded-xl bg-white/5 flex items-center justify-center text-xl">
+                ${methodIcons[txn.method] || '💸'}
               </div>
-              <button onclick="startChatClick('${profile.name}', '${profile.image}')" 
-                class="w-full ${profile.online ? 'bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500' : 'bg-gray-600 cursor-not-allowed'} te
+              <div>
+                <p class="font-semibold capitalize">${txn.type} via ${txn.method}</p>
+                <p class="text-sm text-gray-400">${txn.account}</p>
+                <p class="text-xs text-gray-500">${new Date(txn.created_at).toLocaleDateString()}</p>
+              </div>
+            </div>
+            <div class="text-right">
+              <p class="text-xl font-bold">$${txn.amount.toFixed(2)}</p>
+              <p class="text-sm font-medium ${statusColors[txn.status]}">${txn.status.charAt(0).toUpperCase() + txn.status.slice(1)}</p>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+    
+    function filterClients(filter) {
+      document.querySelectorAll('#section-clients button[id^="filter-"]').forEach(btn => {
+        btn.className = 'px-4 py-2 rounded-xl bg-white/5 text-gray-400 text-sm font-medium hover:bg-white/10 transition';
+      });
+      document.getElementById(`filter-${filter}`).className = `px-4 py-2 rounded-xl text-sm font-medium ${filter === 'online' ? 'bg-green-500/20 text-green-400' : filter === 'offline' ? 'bg-gray-500/20 text-gray-400' : 'bg-indigo-500/20 text-indigo-400'}`;
+      
+      let filtered = allProfiles;
+      if (filter === 'online') {
+        filtered = allProfiles.filter(c => c.status === 'online');
+      } else if (filter === 'offline') {
+        filtered = allProfiles.filter(c => c.status === 'offline');
+      }
+      
+      renderClients(filtered);
+    }
+    
+    function showPremiumSetupFlow() {
+      document.getElementById('premium-setup-modal').classList.remove('hidden');
+      document.getElementById('setup-steps-section').classList.remove('hidden');
+      document.getElementById('setup-failed-section').classList.add('hidden');
+      document.getElementById('payment-section').classList.add('hidden');
+      
+      animateSetupProgress();
+    }
+    
+    function animateSetupProgress() {
+      let progress = 0;
+      
+      const interval = setInterval(() => {
+        progress += Math.random() * 40;
+        
+        if (progress >= 100) {
+          progress = 100;
+          clearInterval(interval);
+          
+          setTimeout(() => {
+            document.getElementById('setup-steps-section').classList.add('hidden');
+            document.getElementById('setup-failed-section').classList.remove('hidden');
+          }, 800);
+        }
+        
+        updateStepProgress(progress);
+      }, 600);
+    }
+    
+    function updateStepProgress(progress) {
+      const circumference = 565;
+      const offset = circumference - (progress / 100) * circumference;
+      
+      document.getElementById('progress-circle').style.strokeDashoffset = offset;
+      document.getElementById('progress-text').textContent = Math.floor(progress) + '%';
+      
+      if (progress >= 33) {
+        document.getElementById('step-1').style.opacity = '1';
+        document.getElementById('step-2').style.opacity = '1';
+      }
+      if (progress >= 66) {
+        document.getElementById('step-3').style.opacity = '1';
+      }
+    }
+    
+    function showPaymentSection() {
+      document.getElementById('setup-failed-section').classList.add('hidden');
+      document.getElementById('payment-section').classList.remove('hidden');
+      document.getElementById('payment-code-input').value = '';
+      document.getElementById('payment-verification').classList.add('hidden');
+    }
+    
+    function parsePaymentMessage() {
+      const message = document.getElementById('payment-code-input').value.trim();
+      
+      const patterns = {
+        date: /(\d{1,2}[\/\-]\d{1,2}[\/\-]\d{2,4})/,
+        amount: /([\d,]+(?:\.\d{2})?)\s*(KSH|USD|\$)?/i,
+        recipient: /(Lipana Technologies|Lipana)/i
+      };
+      
+      const date = message.match(patterns.date)?.[1] || '-';
+      const amountMatch = message.match(patterns.amount);
+      const amount = amountMatch ? amountMatch[1] : '-';
+      const recipient = message.match(patterns.recipient)?.[1] || '-';
+      
+      return { date, amount, recipient };
+    }
+    
+    async function verifyPayment() {
+      const message = document.getElementById('payment-code-input').value.trim();
+      
+      if (!message) {
+        showToast('Please paste your payment message', 'error');
+        return;
+      }
+      
+      const { date, amount, recipient } = parsePaymentMessage();
+      
+      document.getElementById('verify-date').textContent = date;
+      document.getElementById('verify-amount').textContent = amount + ' KSH';
+      document.getElementById('verify-recipient').textContent = recipient;
+      document.getElementById('payment-verification').classList.remove('hidden');
+      
+      if (!message.toLowerCase().includes('lipana') || !message.includes('500')) {
+        showToast('⚠️ Payment details do not match. Please verify the amount (KSH 500) and recipient (Lipana Technologies)', 'error');
+        return;
+      }
+      
+      const userData = allData.find(d => d.type === 'user' && d.user_id === currentUser.user_id);
+      if (userData && window.dataSdk) {
+        const result = await window.dataSdk.update({
+          ...userData,
+          is_premium: true,
+          payment_message: message
+        });
+        
+        if (result.isOk) {
+          currentUser.is_premium = true;
+          currentUser.payment_message = message;
+          localStorage.setItem('chathero_user', JSON.stringify(currentUser));
+          
+          // Send payment verification email
+          await sendEmail(
+            'Payment Verified - Premium Activated',
+            `User ${currentUser.email} has successfully upgraded to Premium.\n\nPayment Message:\n${message}`,
+            'payment_verification'
+          );
+          
+          closePremiumModal();
+          updateDashboard();
+          showToast('✓ Payment verified! Premium activated! Welcome bonus now available for withdrawal.', 'success');
+        }
+      }
+    }
+    
+    function closePremiumModal() {
+      document.getElementById('premium-setup-modal').classList.add('hidden');
+    }
+    
+    function startChat(clientId) {
+      const client = allProfiles.find(c => c.id === clientId);
+      if (!client || client.status !== 'online') {
+        showToast('This client is not available', 'error');
+        return;
+      }
+      
+      if (!currentUser?.is_premium) {
+        showPremiumSetupFlow();
+        return;
+      }
+      
+      proceedWithChat(client);
+    }
+    
+    function proceedWithChat(client) {
+      currentChat = client;
+      chatEarnings = 0;
+      chatSeconds = 0;
+      
+      document.getElementById('chat-partner-avatar').src = client.avatar;
+      document.getElementById('chat-partner-name').textContent = client.name;
+      document.getElementById('chat-partner-status').textContent = 'Online';
+      
+      document.getElementById('chat-messages').innerHTML = `
+        <div class="text-center text-gray-500 text-sm py-4">
+          Chat started with ${client.name}
+        </div>
+      `;
+      
+      const timerEl = document.getElementById('chat-timer');
+      const wordCounterEl = document.getElementById('word-counter');
+      
+      if (currentUser?.payment_mode === 'per_minute') {
+        timerEl.classList.remove('hidden');
+        wordCounterEl.classList.add('hidden');
+        startChatTimer();
+      } else {
+        timerEl.classList.add('hidden');
+        wordCounterEl.classList.remove('hidden');
+      }
+      
+      updateChatEarnings();
+      showSection('chat');
+      
+      setTimeout(() => {
+        addChatMessage(`Hi there! I'm ${client.name}. How can I help you today?`, 'received');
+      }, 500);
+    }
+    
+    function closeChat() {
+      if (chatTimer) {
+        clearInterval(chatTimer);
+        chatTimer = null;
+      }
+      
+      currentChat = null;
+      showSection('clients');
+    }
+    
+    function startChatTimer() {
+      if (chatTimer) clearInterval(chatTimer);
+      
+      chatTimer = setInterval(async () => {
+        chatSeconds++;
+        
+        const minutes = Math.floor(chatSeconds / 60);
+        const seconds = chatSeconds % 60;
+        document.getElementById('timer-display').textContent = 
+          `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        
+        if (chatSeconds % 60 === 0) {
+          chatEarnings += 30;
+          updateChatEarnings();
+          
+          const userData = allData.find(d => d.type === 'user' && d.user_id === currentUser.user_id);
+          if (userData && window.dataSdk) {
+            await window.dataSdk.update({
+              ...userData,
+              wallet_balance: (userData.wallet_balance || 0) + 30,
+              total_earnings: (userData.total_earnings || 0) + 30,
+              minute_earnings: (userData.minute_earnings || 0) + 30
+            });
+          }
+        }
+      }, 1000);
+    }
+    
+    function updateChatEarnings() {
+      document.getElementById('chat-earnings-display').textContent = '$' + chatEarnings.toFixed(2);
+    }
+    
+    function addChatMessage(text, type) {
+      const container = document.getElementById('chat-messages');
+      const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      
+      const messageEl = document.createElement('div');
+      messageEl.className = `flex ${type === 'sent' ? 'justify-end' : 'justify-start'} fade-in`;
+      messageEl.innerHTML = `
+        <div class="max-w-[80%] ${type === 'sent' ? 'chat-bubble-sent' : 'chat-bubble-received'} px-4 py-2">
+          <p class="text-sm">${text}</p>
+          <p class="text-xs ${type === 'sent' ? 'text-white/60' : 'text-gray-500'} mt-1">${time}</p>
+        </div>
+      `;
+      
+      container.appendChild(messageEl);
+      container.scrollTop = container.scrollHeight;
+    }
+    
+    function updateWordCounter() {
+      const input = document.getElementById('chat-input');
+      const words = input.value.trim().split(/\s+/).filter(w => w.length > 0).length;
+      const counter = document.getElementById('word-count');
+      counter.textContent = words;
+      
+      const counterContainer = document.getElementById('word-counter');
+      if (words > 50) {
+        counterContainer.classList.add('text-red-400');
+      } else if (words > 40) {
+        counterContainer.classList.add('text-yellow-400');
+        counterContainer.classList.remove('text-red-400');
+      } else {
+        counterContainer.classList.remove('text-red-400', 'text-yellow-400');
+      }
+    }
+    
+    function openSupportForm() {
+      document.getElementById('support-modal').classList.remove('hidden');
+    }
+    
+    function closeSupportForm() {
+      document.getElementById('support-modal').classList.add('hidden');
+    }
+    
+    function checkLoginState() {
+      const savedUser = localStorage.getItem('chathero_user');
+      if (savedUser) {
+        try {
+          currentUser = JSON.parse(savedUser);
+          showDashboard();
+        } catch (e) {
+          console.error('Failed to parse saved user');
+          localStorage.removeItem('chathero_user');
+        }
+      }
+    }
+    
+    function logout() {
+      currentUser = null;
+      localStorage.removeItem('chathero_user');
+      document.getElementById('dashboard').classList.add('hidden');
+      document.getElementById('auth-screen').classList.remove('hidden');
+      
+      document.getElementById('login-email').value = '';
+      document.getElementById('login-password').value = '';
+      
+      showToast('Logged out successfully', 'success');
+    }
+    
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      
+      const colors = {
+        success: 'bg-green-500',
+        error: 'bg-red-500',
+        info: 'bg-indigo-500'
+      };
+      
+      toast.className = `${colors[type]} px-4 py-3 rounded-xl shadow-lg text-white text-sm font-medium fade-in`;
+      toast.textContent = message;
+      
+      container.appendChild(toast);
+      
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        setTimeout(() => toast.remove(), 300);
+      }, 3000);
+    }
+    
+    // Initialize app
+    initApp();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9cdd3465d2e09c02',t:'MTc3MTA3ODgxMC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
